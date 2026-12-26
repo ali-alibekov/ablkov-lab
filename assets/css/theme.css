@@ -31,8 +31,8 @@ h3{ letter-spacing:-.01em; }
 .block span{ display:block; white-space:nowrap; font-stretch:var(--w); font-size:var(--s); }
 .block span + span{ margin-top:.1em; }
 .block span:nth-child(1){ --w:125%; --s:15.5em; }
-.block span:nth-child(2){ --w:125%; --s:19.3em; }
-.block span:nth-child(3){ --w:62%; --s:18.9em; }
+.block span:nth-child(2){ --w:62%; --s:18.1em; }
+.block span:nth-child(3){ --w:75%; --s:17.6em; }
 
 /* Services: the open panel widens and its title widens with it. */
 .services{ display:flex; height:clamp(500px, 44vw, 700px); }

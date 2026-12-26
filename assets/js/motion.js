@@ -252,7 +252,7 @@
        letters turn into tiles, hold and go back, then one wave crosses all of it.
        It waits while the pointer is on it, off screen, in a hidden tab or on Pause. */
     if (!pause) return;
-    var GROUPS = [[9, 12], [17, 19], [2, 6], [21, 24], [7, 10], [14, 18]], turn = 0, visible = true;
+    var GROUPS = [[10, 14], [22, 25], [2, 6], [18, 21], [7, 9], [24, 28]], turn = 0, visible = true;
     new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }).observe(el);
     function play() {
       if (paused || !visible || document.hidden || last > -1) return setTimeout(play, 600);
