@@ -1,0 +1,9 @@
+/* Block text reveal, used with assets/js/effects.js. */
+
+/* Block text reveal. Bar colour: --reveal, set per field. */
+[data-reveal]{ --reveal:var(--crimson); position:relative; }
+.red [data-reveal]{ --reveal:var(--graphite); }
+[data-reveal].is-waiting{ opacity:0; }
+.rv-word{ display:inline-block; }
+.rv-bar{ position:absolute; background:var(--reveal); transform:scaleX(0); pointer-events:none; }
+

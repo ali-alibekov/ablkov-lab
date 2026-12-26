@@ -1,0 +1,166 @@
+/* Version 2: motion and interaction on top of the unchanged design.
+   Loaded last, used with assets/js/motion.js. Two curves only: --hit starts
+   and stops like a machine part, --snap answers a pointer at once. */
+
+:root{ --hit:cubic-bezier(.8,0,.1,1); --snap:cubic-bezier(.2,.9,.1,1); }
+.gr{ fill:var(--graphite); }
+.ell{ fill:none; stroke:var(--ivory); stroke-width:11; }
+.field{ position:relative; }
+
+/* Headline and headings: letters rise out of a cut ----------------------- */
+.motion .hero .block:not(.is-ready){ animation:failsafe 0s 2.5s both; }
+.motion .is-queued{ opacity:0; }
+@keyframes failsafe{ from{ visibility:hidden; } to{ visibility:visible; } }
+.k-line{ display:block; font-weight:inherit; white-space:nowrap; clip-path:inset(-.04em -.2em -.04em -.2em); }
+.k-line i{ display:inline-block; font-style:normal; white-space:pre; }
+
+/* Hero machine ------------------------------------------------------------ */
+.motion .hero-art .ln{ animation:none; stroke-dasharray:none; }
+.mv{ transform-box:fill-box; transform-origin:50% 50%; }
+.motion .mv{ transition:transform .44s var(--hit); }
+.dial{ transform-box:view-box; transform-origin:252px 660px; }
+.hero-art{ cursor:pointer; }
+
+/* Marquee ----------------------------------------------------------------- */
+.marquee{ position:relative; overflow:hidden; background:var(--crimson); color:var(--ivory); border-bottom:var(--rule) solid var(--ivory); }
+.marquee-track{ display:flex; width:max-content; padding:1.1rem 0 1.15rem; animation:run 36s linear infinite; }
+.marquee-track > div{ display:flex; align-items:center; gap:clamp(1.5rem, 3vw, 3rem); padding-right:clamp(1.5rem, 3vw, 3rem); }
+.marquee span{ font-size:clamp(2.2rem, 5vw, 5rem); font-weight:900; font-stretch:75%; line-height:.9; text-transform:uppercase; white-space:nowrap; }
+.marquee span:nth-of-type(even){ font-stretch:115%; }
+.marquee svg{ flex:none; width:clamp(1.6rem, 3.4vw, 3.4rem); fill:var(--graphite); }
+@keyframes run{ to{ transform:translateX(-50%); } }
+.marquee button{ position:absolute; right:0; top:0; bottom:0; min-width:6.5rem; padding:0 1.2rem; border:0; border-left:var(--rule) solid var(--ivory); background:var(--graphite); color:var(--ivory); font-weight:700; }
+.marquee button:focus-visible{ outline-offset:-6px; }
+.is-paused .marquee-track{ animation-play-state:paused; }
+
+/* Buttons: a slanted plate slides in, the block lifts and is pressed home -- */
+.btn{ position:relative; isolation:isolate; overflow:visible; transition:transform .14s var(--snap), box-shadow .14s var(--snap), color .1s .05s, border-color .14s; }
+.btn::before{ content:""; position:absolute; inset:0; z-index:-1; background:var(--fg); clip-path:polygon(0 0, 0 0, -40% 100%, -40% 100%); transition:clip-path .26s var(--hit); }
+.btn::after{ content:""; width:0; height:.72em; background:currentColor; clip-path:polygon(0 0, 100% 50%, 0 100%); transition:width .2s var(--snap), margin .2s var(--snap); }
+.btn,.btn:hover{ background:transparent; color:var(--fg); }
+.btn-primary,.btn-primary:hover{ background:var(--crimson); color:var(--ivory); border-color:var(--crimson); }
+@media (hover:hover){
+  .btn:hover{ color:var(--bg); border-color:var(--fg); transform:translate(-4px,-4px); box-shadow:4px 4px 0 var(--bg), 6px 6px 0 var(--edge, var(--crimson)); }
+  .btn:hover::before{ clip-path:polygon(0 0, 140% 0, 100% 100%, -40% 100%); }
+  .btn:hover::after{ width:.62em; margin-left:.7em; margin-right:-1.32em; }
+  .red .btn:hover{ background:transparent; color:var(--graphite); --edge:var(--graphite); }
+  .btn-primary:hover{ --edge:var(--crimson); }
+}
+.btn:active,.btn:hover:active{ transform:translate(3px,3px); box-shadow:0 0 0 var(--bg), 0 0 0 var(--fg); transition-duration:.04s; }
+.btn:active::before{ clip-path:polygon(0 0, 140% 0, 100% 100%, -40% 100%); } .btn:active{ color:var(--bg); }
+
+/* Navigation: the block flips to ivory from below -------------------------- */
+.nav-links a{ isolation:isolate; transition:color .08s .06s; }
+.nav-links a::before{ content:""; position:absolute; inset:0; z-index:-1; background:var(--ivory); transform:scaleY(0); transform-origin:50% 100%; transition:transform .2s var(--hit); }
+@media (hover:hover){ .nav-links a:hover{ color:var(--graphite); } .nav-links a:hover::before{ transform:none; } .nav-links li:has(a:hover) a::after{ transform:none; } }
+.nav-cta{ transition:background-color .08s, color .08s; } .nav-cta:active{ background:var(--graphite); color:var(--ivory); }
+
+/* Service panels: shapes shift, an arrow block runs along the edge ---------- */
+.panel .ac,.panel .fg{ transition:transform .4s var(--hit), fill .2s; }
+.panel::after{ content:""; position:absolute; right:0; bottom:0; width:64px; height:64px; background:var(--ivory) linear-gradient(var(--graphite) 0 0) 50% 50%/22px 26px no-repeat; -webkit-mask:none; clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%); transform:translateX(100%); transition:transform .26s var(--hit); }
+.panel i.arrow{ position:absolute; z-index:1; right:21px; bottom:19px; width:22px; height:26px; background:var(--crimson); clip-path:polygon(0 0, 100% 50%, 0 100%); transform:translateX(90px); transition:transform .34s .05s var(--hit); }
+.panel::after{ background:var(--ivory); }
+@media (hover:hover) and (min-width:1001px){
+  .panel.is-open::after,.panel.is-open i.arrow{ transform:none; }
+  .panel:nth-of-type(1).is-open .ac{ transform:translate(70px,-0px); } .panel:nth-of-type(1).is-open .fg:not(:last-child){ transform:translateY(-34px); }
+  .panel:nth-of-type(2).is-open .ac:first-of-type{ transform:translateX(90px); } .panel:nth-of-type(2).is-open .fg{ transform:translateX(-60px); }
+  .panel:nth-of-type(3).is-open .ac{ transform:translateX(120px); } .panel:nth-of-type(3).is-open .fg:last-child{ transform:translateY(-60px); }
+}
+.panel:active{ background:var(--ivory); color:var(--graphite); }
+
+/* Selected work --------------------------------------------------------------- */
+.stairs + .works{ border-bottom:0; }
+.work-stage{ position:relative; }
+.work-stage ul{ border-top:var(--rule) solid var(--fg); }
+.work-stage li{ border-bottom:var(--rule) solid var(--fg); }
+.work-row{ display:grid; grid-template-columns:5.5rem minmax(0,1fr); align-items:center; column-gap:1.5rem; width:100%; padding:clamp(1.4rem, 2.7vw, 2.6rem) 0; border:0; background:none; text-align:left; }
+.work-num{ position:relative; overflow:hidden; height:1em; font-size:clamp(2.6rem, 4.4vw, 4.4rem); line-height:1; }
+.work-num b{ display:block; font-weight:900; font-stretch:62%; color:var(--crimson); transition:transform .3s var(--hit); }
+.work-num i{ position:absolute; left:0; top:.14em; width:.62em; height:.72em; background:var(--ivory); clip-path:polygon(0 0, 100% 50%, 0 100%); transform:translateX(-160%); transition:transform .3s var(--hit); }
+.work-title{ font-weight:900; font-size:clamp(1.9rem, 4.1vw, 4.4rem); line-height:.9; font-stretch:68%; text-transform:uppercase; letter-spacing:-.01em; transition:font-stretch .3s var(--hit); }
+.work-meta{ grid-column:2; margin-top:.7rem; color:var(--soft); }
+.work-thumb{ grid-column:1/-1; width:100%; height:auto; margin-top:1.4rem; clip-path:polygon(0 0, 100% 0, 100% 82%, 88% 100%, 0 100%); }
+.work-preview{ display:none; }
+.viewer{ width:min(1180px, 94vw); height:92dvh; max-width:none; max-height:none; padding:0; border:3px solid var(--ivory); background:var(--graphite); color:var(--ivory); overflow-y:auto; overscroll-behavior:contain; }
+.viewer::backdrop{ background:rgb(32 33 36 / .88); }
+.viewer-bar{ position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.9rem 1.25rem; background:var(--graphite); border-bottom:var(--rule) solid var(--ivory); }
+.viewer > p{ padding:1.25rem; max-width:62ch; font-size:1.1rem; } .viewer-pages{ display:grid; gap:1.25rem; padding:0 1.25rem 1.25rem; } .viewer img{ width:100%; height:auto; }
+.motion .viewer[open]{ animation:open .36s var(--hit); }
+@keyframes open{ from{ clip-path:polygon(0 0, 0 0, 0 100%, 0 100%); } to{ clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+@media (hover:hover) and (min-width:1001px){
+  .work-thumb{ display:none; }
+  .work-stage ul{ width:54%; }
+  .work-preview{ display:block; position:absolute; right:0; top:0; bottom:0; width:42%; overflow:hidden; }
+  .work-preview img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:0 0; clip-path:polygon(0 0, 100% 0, 100% 78%, 78% 100%, 0 100%); visibility:hidden; }
+  .work-preview img.is-on{ visibility:visible; z-index:2; } .work-preview img.was-on{ visibility:visible; z-index:1; }
+  .work-row:is(:hover,:focus-visible) .work-title,.work-row.is-current .work-title{ font-stretch:88%; }
+  .work-row:is(:hover,:focus-visible) .work-num b{ transform:translateY(-110%); } .work-row:is(:hover,:focus-visible) .work-num i{ transform:none; }
+  .work-row:active .work-title{ color:var(--crimson); }
+}
+
+/* Price rows and questions -------------------------------------------------------- */
+@media (hover:hover){
+  .costs a{ position:relative; isolation:isolate; transition:padding .2s var(--hit), color .1s; }
+  .costs a::before{ content:""; position:absolute; inset:0 -1rem; z-index:-1; background:var(--crimson); clip-path:polygon(0 0, 0 0, -10% 100%, -10% 100%); transition:clip-path .28s var(--hit); }
+  .costs a:hover{ background:none; box-shadow:none; border-color:var(--fg); padding-left:1.1rem; }
+  .costs a:hover::before{ clip-path:polygon(0 0, 110% 0, 100% 100%, -10% 100%); }
+  .faq summary{ transition:padding .2s var(--hit); } .faq summary:hover{ padding-left:1.1rem; } .faq summary:hover::after{ transform:rotate(-90deg); } .faq details[open] summary:hover::after{ transform:rotate(180deg); }
+}
+.faq summary::after{ transition:transform .22s var(--hit); }
+:root{ interpolate-size:allow-keywords; }
+@media (prefers-reduced-motion:no-preference){
+  .faq details::details-content{ height:0; overflow:clip; transition:height .24s var(--hit), content-visibility .24s allow-discrete; }
+  .faq details[open]::details-content{ height:auto; }
+}
+
+/* Section change: blocks of the previous colour hang down, then retract -------------- */
+.teeth{ position:absolute; left:0; right:0; top:0; z-index:3; display:flex; height:clamp(28px, 5vw, 72px); pointer-events:none; }
+.teeth b{ flex:1; background:var(--was); transform-origin:50% 0; transition:transform .34s var(--hit); }
+.teeth b:nth-child(odd){ height:60%; } .teeth.is-up b{ transform:scaleY(0); }
+.teeth b:nth-child(2){ transition-delay:.05s; } .teeth b:nth-child(3){ transition-delay:.1s; } .teeth b:nth-child(4){ transition-delay:.15s; }
+.teeth b:nth-child(5){ transition-delay:.2s; } .teeth b:nth-child(6){ transition-delay:.25s; } .teeth b:nth-child(7){ transition-delay:.3s; } .teeth b:nth-child(8){ transition-delay:.35s; }
+
+@media (max-width:760px){ .marquee button{ min-width:0; padding:0 1rem; } .teeth b:nth-child(n+5){ display:none; } }
+@media (max-width:560px){ .work-row{ grid-template-columns:3.2rem minmax(0,1fr); column-gap:1rem; } }
+@media (prefers-reduced-motion:reduce){
+  .marquee-track{ animation:none; } .marquee button{ display:none; }
+  .btn:hover,.btn:active,.btn:hover:active{ transform:none; }
+}
+/* The cut corner shows red, and a wider title must still fit on its line. */
+.work-preview{ background:var(--crimson); clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+@media (hover:hover) and (min-width:1001px){ .work-row:is(:hover,:focus-visible) .work-title{ font-stretch:77%; } }
+/* The letters replace the older width animation of the headline. */
+.motion .block span{ animation:none; }
+
+/* The scroll scene: a poster city on the dark ground ------------------------------ */
+.build .b-line path{ stroke:var(--ivory); } .build .b-edge{ stroke:var(--ivory); }
+.build .b-type{ fill:var(--graphite); font-size:72px; } .build .b-type.sm{ fill:var(--ivory); font-size:40px; }
+.b-ell{ fill:none; stroke:var(--ivory); stroke-width:11; }
+.b-cut{ clip-path:inset(0 0 calc(100% - var(--t, 1) * 100%) 0); } .b-rise{ clip-path:inset(calc(100% - var(--t, 1) * 100%) 0 0 0); }
+.b-ell.b-cut{ clip-path:inset(-6px 0 calc(106% - var(--t, 1) * 112%) -6px); }
+.b-pop{ transform-box:fill-box; transform-origin:50% 50%; transform:scale(var(--t, 1)); }
+.b-orbit{ transform-origin:590px 170px; transform:rotate(calc(var(--t, 1) * 180deg)); opacity:calc(var(--t, 1) * 50); }
+.b-dial{ transform-origin:205px 600px; transform:rotate(calc((var(--t, 1) - 1) * 135deg)); opacity:calc(var(--t, 1) * 50); }
+.build.is-live .build-stage svg{ height:min(100%, calc(100svh - var(--nav-h) - 5rem)); }
+@media (max-width:760px){ .build.is-live .build-stage{ background:var(--graphite); } .build.is-live .build-stage svg{ height:auto; } }
+/* No ancestor in these: <use> copies the city onto the phone, outside .build's reach. */
+path.g,circle.g{ fill:var(--graphite); } path.c,circle.c{ fill:var(--crimson); } path.i,circle.i{ fill:var(--ivory); }
+
+/* Headline letters: a plate with the same letter slams over the one under the pointer */
+.flap{ position:relative; display:inline-block; font-style:normal; clip-path:inset(0 -.01em .045em); }
+.flap::before{
+  content:attr(data-ch); content:attr(data-ch) / ""; position:absolute; inset:0 -.01em; padding-left:.01em;
+  background:var(--crimson); color:var(--ivory); transform:translateY(102%); transition:transform .2s var(--hit);
+}
+.flap:nth-child(even)::before{ background:var(--ivory); color:var(--graphite); transform:translateY(-102%); }
+.flap.is-hit{ z-index:1; }
+.flap.is-hit::before{ transform:none; transition:transform .16s var(--snap); }
+
+/* Closing block: poster of turning tiles. The plain drawing inside is for visitors without JavaScript. */
+.close > .mosaic{ position:relative; display:block; width:clamp(300px, 40vw, 600px); min-height:380px; padding:0; overflow:hidden; }
+.close .mosaic > svg{ position:absolute; inset:0; display:block; width:100%; height:100%; min-height:0; }
+.close .mosaic .tile{ display:block; width:120px; height:120px; min-height:0; overflow:hidden; }
+.turn{ transform-origin:60px 60px; } .motion .turn{ transition:transform .4s var(--hit); }
+.t-r{ fill:var(--crimson); stroke:var(--crimson); } .t-g{ fill:var(--graphite); stroke:var(--graphite); } .t-i{ fill:var(--ivory); stroke:var(--ivory); }
+.mosaic rect,.turn > *{ stroke:none; } .turn > .st{ fill:none; stroke:inherit; stroke-width:15; }
+@media (max-width:760px){ .close > .mosaic{ width:100%; min-height:0; aspect-ratio:5/3; } }

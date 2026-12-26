@@ -1,0 +1,178 @@
+/* ABLKOV LAB - site behaviour. Content comes from data.js. */
+(function () {
+  "use strict";
+
+  var $ = function (s, root) { return (root || document).querySelector(s); };
+  var $$ = function (s, root) { return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fill(name, html) {
+    $$("[data-render='" + name + "']").forEach(function (el) { el.innerHTML = html; });
+  }
+
+  /* Navigation ---------------------------------------------------------- */
+  function initNav() {
+    var toggle = $("[data-nav-toggle]"), menu = $("[data-mobile-menu]");
+    if (!toggle || !menu) return;
+    function set(open) {
+      menu.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Close" : "Menu";
+    }
+    toggle.addEventListener("click", function () { set(!menu.classList.contains("open")); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) { set(false); toggle.focus(); }
+    });
+    window.matchMedia("(min-width:1001px)").addEventListener("change", function (m) { if (m.matches) set(false); });
+  }
+
+  /* Packages ------------------------------------------------------------ */
+  function price(value) {
+    return '<p class="price"><small>Starting from</small><strong>' + esc(value) + "</strong></p>";
+  }
+  function features(list) {
+    return '<ul class="ticks">' + list.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>";
+  }
+  function cta(service, pkg) {
+    return '<a class="btn" href="contact.html?service=' + encodeURIComponent(service) + "&amp;package=" + encodeURIComponent(pkg.id) +
+      '" aria-label="Start a project: ' + esc(pkg.name) + '">Start a project</a>';
+  }
+  function rows(service, list) {
+    return list.map(function (p) {
+      return '<article class="sheet-row"><div><h3>' + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p></div>" +
+        features(p.features) + '<div class="buy">' + price(p.price) + cta(service, p) + "</div></article>";
+    }).join("");
+  }
+  function cards(service, list) {
+    return list.map(function (p) {
+      return '<article class="card"><h3>' + esc(p.name) + "</h3>" + price(p.price) + '<p class="soft">' + esc(p.desc) + "</p>" +
+        features(p.features) + cta(service, p) + "</article>";
+    }).join("");
+  }
+  function lowest(list) {
+    return list.reduce(function (a, b) {
+      var n = function (p) { return Number(p.price.replace(/[^\d]/g, "")); };
+      return n(b) < n(a) ? b : a;
+    }).price;
+  }
+
+  function renderContent() {
+    fill("web-rows", rows("Web Development", WEB_PACKAGES));
+    fill("video-rows", rows("Video Production", VIDEO_PACKAGES));
+    fill("web-cards", cards("Web Development", WEB_PACKAGES));
+    fill("video-cards", cards("Video Production", VIDEO_PACKAGES));
+    fill("web-from", "Starting from " + esc(lowest(WEB_PACKAGES)));
+    fill("video-from", "Starting from " + esc(lowest(VIDEO_PACKAGES)));
+    fill("web-note", esc(WEB_FOOTNOTE));
+    fill("video-note", esc(VIDEO_FOOTNOTE));
+    fill("pricing-note", esc(PRICING_NOTE));
+    fill("digital-title", esc(DIGITAL_SOLUTIONS.title));
+    fill("digital-desc", esc(DIGITAL_SOLUTIONS.desc));
+    fill("digital-price", esc(DIGITAL_SOLUTIONS.price));
+    fill("digital-cta", esc(DIGITAL_SOLUTIONS.cta));
+    fill("digital-examples", DIGITAL_SOLUTIONS.examples.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join(""));
+    fill("extras", EXTRAS.map(function (e) {
+      return "<li><span>" + esc(e.name) + "</span><span>from " + esc(e.price) + "</span></li>";
+    }).join(""));
+    fill("process", PROCESS.map(function (s) {
+      return '<li class="step"><b aria-hidden="true">' + esc(s.num) + "</b><h3>" + esc(s.title) + "</h3><p>" + esc(s.desc) + "</p></li>";
+    }).join(""));
+    $$("[data-email]").forEach(function (a) { a.href = "mailto:" + SITE.email; a.textContent = SITE.email; });
+    $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+    /* Selected work: a list whose rows open a picture. */
+    var work = $("[data-work]");
+    if (work && PROJECTS.length) {
+      var row = function (p, i) {
+        return '<span class="work-num" aria-hidden="true"><b>' + ("0" + (i + 1)).slice(-2) + '</b><i></i></span><span class="work-title">' + esc(p.title) + '</span><span class="work-meta">' + esc(p.type) + "</span>" +
+          '<img class="work-thumb" src="' + esc(p.image) + '" width="1440" height="900" loading="lazy" decoding="async" alt="">';
+      };
+      fill("projects", PROJECTS.map(function (p, i) {
+        return "<li>" + (p.link ? '<a class="work-row" href="' + esc(p.link) + '">' + row(p, i) + "</a>"
+          : '<button class="work-row" type="button" aria-haspopup="dialog">' + row(p, i) + "</button>") + "</li>";
+      }).join(""));
+      fill("previews", PROJECTS.map(function (p, i) {
+        return '<img class="' + (i ? "" : "is-on") + '" src="' + esc(p.image) + '" width="1440" height="900" loading="lazy" decoding="async" alt="">';
+      }).join(""));
+      work.hidden = false;
+    }
+  }
+
+  /* Contact form -------------------------------------------------------- */
+  function initForm() {
+    var form = $("#contact-form");
+    if (!form) return;
+    var status = $(".status", form), chosen = $(".chosen", form), query = new URLSearchParams(location.search);
+
+    function options(id, list) {
+      form.elements[id].innerHTML = '<option value="">Select an option</option>' + list.map(function (o) {
+        return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
+      }).join("");
+    }
+    options("service", SERVICE_OPTIONS);
+    options("budget", BUDGET_OPTIONS);
+
+    if (SERVICE_OPTIONS.indexOf(query.get("service")) > -1) form.elements.service.value = query.get("service");
+    var pkg = WEB_PACKAGES.concat(VIDEO_PACKAGES).filter(function (p) { return p.id === query.get("package"); })[0];
+    if (pkg) {
+      chosen.hidden = false;
+      chosen.textContent = "Selected package: " + pkg.name + ", starting from " + pkg.price;
+      /* A different service means the package no longer applies. */
+      form.elements.service.addEventListener("change", function () { pkg = null; chosen.hidden = true; });
+    }
+
+    function check(field) {
+      var value = field.value.trim(), message = "";
+      if (field.required && !value) message = field.dataset.empty;
+      else if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) message = "Enter a full email address, like name@company.com.";
+      field.closest(".fld").classList.toggle("bad", !!message);
+      field.setAttribute("aria-invalid", String(!!message));
+      $("#" + field.id + "-err").textContent = message;
+      return !message;
+    }
+    var required = $$("[required]", form);
+    required.forEach(function (f) {
+      f.addEventListener(f.tagName === "SELECT" ? "change" : "input", function () {
+        if (f.closest(".fld").classList.contains("bad")) check(f);
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bad = required.filter(function (f) { return !check(f); });
+      if (bad.length) { status.hidden = true; bad[0].focus(); return; }
+
+      var v = function (n) { return form.elements[n].value.trim(); };
+      var body = [
+        "Name: " + v("name"), "Email: " + v("email"), "Service: " + v("service")
+      ].concat(pkg ? ["Package: " + pkg.name + " (from " + pkg.price + ")"] : [], [
+        "Estimated budget: " + v("budget"), "Preferred timeline: " + (v("timeline") || "Not specified"), "", "Project description:", v("description")
+      ]).join("\r\n");
+      var subject = "Project inquiry: " + v("service");
+
+      /* No mail backend is configured, so never claim that anything was sent. */
+      status.hidden = false;
+      status.innerHTML = "<p><strong>Not sent yet.</strong> Your email app should open with this inquiry filled in. Press send there to deliver it.</p>" +
+        "<p>Nothing opened? Copy the inquiry and email it to " + esc(SITE.email) + ".</p>" +
+        '<button type="button" class="btn">Copy inquiry</button>';
+      $("button", status).addEventListener("click", function () {
+        var button = this;
+        navigator.clipboard.writeText("To: " + SITE.email + "\r\nSubject: " + subject + "\r\n\r\n" + body).then(
+          function () { button.textContent = "Copied"; },
+          function () { button.textContent = "Copy failed"; }
+        );
+      });
+      location.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  }
+
+  initNav();
+  renderContent();
+  initForm();
+})();
