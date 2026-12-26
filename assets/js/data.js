@@ -173,7 +173,7 @@ var PROJECTS = [
     type: "Studio project",
     image: "assets/img/work/home.webp",
     text: "The studio's own site: one variable typeface, three colours and an emblem that sets every angle.",
-    pages: [["assets/img/work/home-full.webp", 1440, 6342, "The whole home page of the ABLKOV LAB website"]]
+    pages: [["assets/img/work/home-full.webp?v=1226b", 1440, 6342, "The whole home page of the ABLKOV LAB website"]]
   },
   {
     title: "Constructed city",
