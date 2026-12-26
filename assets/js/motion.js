@@ -211,6 +211,21 @@
     el.addEventListener("pointerleave", release);
     /* A click or a tap sends one wave through the whole headline. */
     el.addEventListener("click", function () { letters.forEach(function (_, i) { setTimeout(function () { hit(i, 320); }, i * 28); }); });
+    /* On the home page the headline also plays by itself: groups of neighbouring
+       letters turn into tiles, hold and go back, then one wave crosses all of it.
+       It waits while the pointer is on it, off screen, in a hidden tab or on Pause. */
+    if (!pause) return;
+    var GROUPS = [[9, 12], [17, 19], [2, 6], [21, 24], [7, 10], [14, 18]], turn = 0, visible = true;
+    new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }).observe(el);
+    function play() {
+      if (paused || !visible || document.hidden || last > -1) return setTimeout(play, 600);
+      var g = GROUPS[turn++ % (GROUPS.length + 1)], from = g ? g[0] : 0, to = g ? Math.min(g[1], letters.length - 1) : letters.length - 1;
+      for (var i = from; i <= to; i++) (function (i) {
+        setTimeout(function () { if (last !== i && !paused) hit(i, g ? 1300 : 420); }, (i - from) * (g ? 80 : 40));
+      })(i);
+      setTimeout(play, g ? 5000 : 5600);
+    }
+    setTimeout(play, 900);
   }
 
   /* Directional reveals ------------------------------------------------------ */

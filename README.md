@@ -7,7 +7,7 @@
 
 <p align="center"><a href="https://ali-alibekov.github.io/ablkov-lab/"><b>Open the live site</b></a></p>
 
-![Home page. Letters of the headline turn into red and ivory tiles under the pointer.](docs/cover.png)
+![Home page. Letters of the headline turn into red and ivory tiles.](docs/cover.png)
 
 ## About the project
 
@@ -22,7 +22,7 @@ ABLKOV LAB is my studio for web development, video production and digital soluti
 
 ## What to try
 
-- **Move the pointer across the headline.** Each letter is covered by a tile with the same letter. A click sends a wave through all three lines.
+- **Watch the headline, then move the pointer across it.** Groups of letters turn into tiles by themselves, and each letter under the pointer is covered by a tile with the same letter. A click sends a wave through all three lines.
 - **Watch the drawing beside it.** It is one SVG whose parts move in turn. Click it to put the emblem together again.
 - **Scroll to "How a page comes together".** A poster city is built step by step as you scroll.
 - **Touch the mosaic at the bottom.** 18 tiles turn a quarter at a time and rearrange the pattern.
