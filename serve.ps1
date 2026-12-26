@@ -27,6 +27,7 @@ while ($listener.IsListening) {
       if (-not $contentType) { $contentType = "application/octet-stream" }
       $bytes = [System.IO.File]::ReadAllBytes($filePath)
       $response.ContentType = $contentType
+      $response.Headers["Cache-Control"] = "no-store"  # always show the latest files
       $response.ContentLength64 = $bytes.Length
       $response.OutputStream.Write($bytes, 0, $bytes.Length)
     } else {

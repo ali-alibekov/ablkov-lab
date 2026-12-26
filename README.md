@@ -36,7 +36,7 @@ ABLKOV LAB is my studio for web development, video production and digital soluti
 ## How it is built
 
 - **Content is separate from layout.** Prices, packages and projects live in [`assets/js/data.js`](assets/js/data.js). One edit updates every page.
-- **Motion respects the visitor.** With `prefers-reduced-motion` the movement is switched off and headings only fade in. The running strip has a pause button.
+- **Motion respects the visitor.** With `prefers-reduced-motion` the movement is switched off and headings only fade in. A button on the first screen pauses everything that moves by itself; the machine below it moves only with the scroll.
 - **Works with a keyboard.** Skip link, visible focus and native `dialog` and `details` elements.
 - **Font included.** Archivo is served from the site itself, with no requests to other servers.
 

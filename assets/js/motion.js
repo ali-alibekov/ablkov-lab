@@ -5,6 +5,8 @@
   var all = function (s, root) { return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
   var one = function (s, root) { return (root || document).querySelector(s); };
   var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  /* iPhones show pressed states only when a touch listener exists. */
+  document.addEventListener("touchstart", function () {}, { passive: true });
   var HIT = "cubic-bezier(.8,0,.1,1)", SLAM = "cubic-bezier(.7,0,.05,1)";
 
   /* Selected work ------------------------------------------------------- */
@@ -72,15 +74,20 @@
     "", "g r quarter 0", "i g check 0", "g i rings 0", "r g steps 2",
     "r i beam 1", "r g bars 0", "g i half 2", "i r disc 0", "g i ells 2"
   ];
+  /* On a phone the poster runs from wall to wall, so its open left column is filled. */
+  var CELLS = POSTER.map(function (s, i) { return { s: s, i: i, on: i % 5 ? "" : " wide" }; }).concat(
+    { s: "i g rings 0", i: 0, on: " phone" }, { s: "g i half 1", i: 5, on: " phone" }, { s: "i r steps 1", i: 10, on: " phone" }
+  ).filter(function (c) { return c.s; });
+  /* Every shape reaches 1.5 units over its tile, so no ground shows as a thin line in the joints. */
   all("[data-mosaic]").forEach(function (box) {
-    box.innerHTML = "<svg viewBox='0 0 600 480' preserveAspectRatio='xMaxYMid slice' aria-hidden='true'>" + POSTER.map(function (s, i) {
-      return s && "<rect class='t-" + s.charAt(0) + "' shape-rendering='crispEdges' x='" + i % 5 * 120 + "' y='" + (i / 5 | 0) * 120 + "' width='120.6' height='120.6'/>";
-    }).join("") + POSTER.map(function (s, i) {
-      if (!s) return "";
-      var t = s.split(" ");
-      return "<svg class='tile' data-i='" + i + "' x='" + i % 5 * 120 + "' y='" + (i / 5 | 0) * 120 + "' width='120' height='120'><rect width='120' height='120' fill-opacity='0'/><g class='turn t-" + t[1] + "' data-turn='" + t[3] + "' style='transform:rotate(" + t[3] * 90 + "deg)'>" + SHAPES[t[2]] + "</g></svg>";
+    box.innerHTML = "<svg viewBox='0 0 600 480' preserveAspectRatio='xMaxYMid slice' aria-hidden='true'>" + CELLS.map(function (c) {
+      var s = c.s, i = c.i;
+      return "<rect class='t-" + s.charAt(0) + c.on + "' shape-rendering='crispEdges' x='" + i % 5 * 120 + "' y='" + (i / 5 | 0) * 120 + "' width='120.6' height='120.6'/>";
+    }).join("") + CELLS.map(function (c) {
+      var t = c.s.split(" "), i = c.i;
+      return "<svg class='tile" + c.on + "' data-i='" + i + "' x='" + (i % 5 * 120 - 1.5) + "' y='" + ((i / 5 | 0) * 120 - 1.5) + "' width='123' height='123' viewBox='-1.5 -1.5 123 123'><rect width='120' height='120' fill-opacity='0'/><g class='turn t-" + t[1] + "' data-turn='" + t[3] + "' style='transform:rotate(" + t[3] * 90 + "deg)'>" + "<g transform='translate(-1.5 -1.5) scale(1.025)'>" + SHAPES[t[2]] + "</g></g></svg>";
     }).join("") + "</svg>";
-    if (still) return;
+  if (still) return;
     var tiles = all(".tile", box), last = null, waved = 0;
     function turn(tile) {
       var g = one(".turn", tile);
@@ -112,20 +119,50 @@
       io.disconnect(); wave(15); setTimeout(function () { wave(4); }, 1300);
     }, { threshold: 0.35 }).observe(box);
   });
+  /* The crank: a wheel drives a piston, turned by the scroll. It stops when the page does. */
+  (function (svg) {
+    if (!svg) return;
+    var phone = matchMedia("(max-width:760px)"), part = {}, now, running = false, last = 0;
+    all("[data-m]", svg).forEach(function (p) { part[p.dataset.m] = p; });
+    function draw(a) {
+      var deg = a * 180 / Math.PI, x = 200 + 50 * Math.cos(a), y = 122 + 50 * Math.sin(a), end = x + Math.sqrt(176400 - (y - 100) * (y - 100));
+      part.wheel.setAttribute("transform", "translate(200 122) rotate(" + (deg + 45) + ")");
+      part.rod.setAttribute("transform", "translate(" + x + " " + y + ") rotate(" + Math.atan2(100 - y, end - x) * 180 / Math.PI + ")");
+      part.piston.setAttribute("transform", "translate(" + end + " 0)");
+      /* The piston carries a toothed rack; the gear turns by exactly the distance the rack moves. */
+      part.gear.setAttribute("transform", "rotate(" + (90 - (end - 840.97) / 66.36 * 180 / Math.PI) + ")");
+      /* Three bars of unequal length slide along their own diagonal, each at its own pace. */
+      [[part.bar1, 46, 0.5], [part.bar2, -34, 0.8], [part.bar3, 26, 1.1]].forEach(function (b) { var s = b[1] * Math.sin(a * b[2]); b[0].setAttribute("transform", "translate(" + -s + " " + s + ")"); });
+      part.disc.setAttribute("transform", "rotate(" + deg * 0.7 + ")");
+    }
+    function goal() {
+      var r = svg.getBoundingClientRect();
+      return still ? 5.4 : (1 - Math.min(1, Math.max(0, (r.top + r.height) / (innerHeight + r.height)))) * Math.PI * 5;
+    }
+    function frame(time) {
+      var to = goal();
+      now += (to - now) * (1 - Math.exp(-Math.min(50, last ? time - last : 16) / 95));
+      last = time;
+      running = Math.abs(to - now) > 0.002;
+      if (!running) { now = to; last = 0; }
+      draw(now);
+      if (running) requestAnimationFrame(frame);
+    }
+    function go() { if (!running) { running = true; requestAnimationFrame(frame); } }
+    function fit() { svg.setAttribute("viewBox", phone.matches ? "70 0 1092 200" : "0 0 1880 200"); draw(now = goal()); }
+    fit(); phone.addEventListener("change", fit);
+    if (still) return;
+    addEventListener("scroll", go, { passive: true }); addEventListener("resize", go);
+  })(one("[data-crank]"));
   if (still) return;
 
-  /* Marquee: enough copies for wide screens; one button stops all endless motion. */
-  var strip = one("[data-marquee]"), paused = false, pause = one("[data-pause]");
-  if (strip) {
-    for (var c = 0; c < 3; c++) strip.parentNode.append(strip.cloneNode(true));
-    pause.addEventListener("click", function () {
-      paused = !paused;
-      document.documentElement.classList.toggle("is-paused", paused);
-      pause.setAttribute("aria-pressed", String(paused));
-      pause.textContent = paused ? "Play" : "Pause";
-      if (!paused) beat();
-    });
-  }
+  /* One button stops everything that moves by itself. */
+  var paused = false, pause = one("[data-pause]");
+  if (pause) pause.addEventListener("click", function () {
+    paused = !paused;
+    pause.setAttribute("aria-pressed", String(paused));
+    if (!paused) beat();
+  });
 
   /* Kinetic headings ------------------------------------------------------ */
   function kinetic(el, delay, done) {
@@ -266,7 +303,7 @@
     var before = section.previousElementSibling;
     while (before && before.hidden) before = before.previousElementSibling;
     var was = before && getComputedStyle(before).backgroundColor;
-    if (!was || was === getComputedStyle(section).backgroundColor || section.classList.contains("marquee")) return;
+    if (!was || was === getComputedStyle(section).backgroundColor || section.classList.contains("works-strip") || before.classList.contains("works-strip")) return;
     if (section.getBoundingClientRect().top < innerHeight) return;
     var teeth = document.createElement("span");
     teeth.className = "teeth"; teeth.setAttribute("aria-hidden", "true"); teeth.style.setProperty("--was", was);

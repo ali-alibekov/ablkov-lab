@@ -21,17 +21,19 @@
 .dial{ transform-box:view-box; transform-origin:252px 660px; }
 .hero-art{ cursor:pointer; }
 
-/* Marquee ----------------------------------------------------------------- */
-.marquee{ position:relative; overflow:hidden; background:var(--crimson); color:var(--ivory); border-bottom:var(--rule) solid var(--ivory); }
-.marquee-track{ display:flex; width:max-content; padding:1.1rem 0 1.15rem; animation:run 36s linear infinite; }
-.marquee-track > div{ display:flex; align-items:center; gap:clamp(1.5rem, 3vw, 3rem); padding-right:clamp(1.5rem, 3vw, 3rem); }
-.marquee span{ font-size:clamp(2.2rem, 5vw, 5rem); font-weight:900; font-stretch:75%; line-height:.9; text-transform:uppercase; white-space:nowrap; }
-.marquee span:nth-of-type(even){ font-stretch:115%; }
-.marquee svg{ flex:none; width:clamp(1.6rem, 3.4vw, 3.4rem); fill:var(--graphite); }
-@keyframes run{ to{ transform:translateX(-50%); } }
-.marquee button{ position:absolute; right:0; top:0; bottom:0; min-width:6.5rem; padding:0 1.2rem; border:0; border-left:var(--rule) solid var(--ivory); background:var(--graphite); color:var(--ivory); font-weight:700; }
-.marquee button:focus-visible{ outline-offset:-6px; }
-.is-paused .marquee-track{ animation-play-state:paused; }
+/* The crank on red, turned by the scroll ------------------------------- */
+.works-strip{ background:var(--crimson); border-bottom:var(--rule) solid var(--ivory); overflow:hidden; }
+.works-strip svg{ display:block; width:100%; height:auto; aspect-ratio:1880/200; }
+.works-strip .iv{ fill:var(--ivory); } .works-strip .cr{ fill:var(--crimson); } .works-strip .gr{ fill:var(--graphite); } .works-strip .edge{ fill:var(--crimson); stroke:var(--crimson); stroke-width:14; }
+@media (max-width:760px){ .works-strip svg{ aspect-ratio:1092/200; } }
+
+/* Pause: stops what moves by itself on the first screen */
+.hero{ position:relative; }
+.pause{ position:absolute; z-index:2; right:0; bottom:0; width:48px; height:48px; padding:0; border:0; background:var(--ivory); color:var(--graphite); cursor:pointer; }
+.pause::before{ content:""; position:absolute; left:50%; top:50%; width:16px; height:18px; margin:-9px 0 0 -8px; background:currentColor; clip-path:polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
+.pause[aria-pressed="true"]::before{ background:var(--crimson); clip-path:polygon(0 0, 100% 50%, 0 100%); }
+.pause:active{ background:var(--crimson); color:var(--ivory); } @media (hover:hover){ .pause:hover{ background:var(--crimson); color:var(--ivory); } .pause[aria-pressed="true"]:hover::before{ background:var(--ivory); } }
+.pause:focus-visible{ outline-offset:-6px; }
 
 /* Buttons: a slanted plate slides in, the block lifts and is pressed home -- */
 .btn{ position:relative; isolation:isolate; overflow:visible; transition:transform .14s var(--snap), box-shadow .14s var(--snap), color .1s .05s, border-color .14s; }
@@ -120,10 +122,10 @@
 .teeth b:nth-child(2){ transition-delay:.05s; } .teeth b:nth-child(3){ transition-delay:.1s; } .teeth b:nth-child(4){ transition-delay:.15s; }
 .teeth b:nth-child(5){ transition-delay:.2s; } .teeth b:nth-child(6){ transition-delay:.25s; } .teeth b:nth-child(7){ transition-delay:.3s; } .teeth b:nth-child(8){ transition-delay:.35s; }
 
-@media (max-width:760px){ .marquee button{ min-width:0; padding:0 1rem; } .teeth b:nth-child(n+5){ display:none; } }
+@media (max-width:760px){ .teeth b:nth-child(n+5){ display:none; } }
 @media (max-width:560px){ .work-row{ grid-template-columns:3.2rem minmax(0,1fr); column-gap:1rem; } }
 @media (prefers-reduced-motion:reduce){
-  .marquee-track{ animation:none; } .marquee button{ display:none; }
+  .pause{ display:none; }
   .btn:hover,.btn:active,.btn:hover:active{ transform:none; }
 }
 /* The cut corner shows red, and a wider title must still fit on its line. */
@@ -159,8 +161,61 @@ path.g,circle.g{ fill:var(--graphite); } path.c,circle.c{ fill:var(--crimson); }
 /* Closing block: poster of turning tiles. The plain drawing inside is for visitors without JavaScript. */
 .close > .mosaic{ position:relative; display:block; width:clamp(300px, 40vw, 600px); min-height:380px; padding:0; overflow:hidden; }
 .close .mosaic > svg{ position:absolute; inset:0; display:block; width:100%; height:100%; min-height:0; }
-.close .mosaic .tile{ display:block; width:120px; height:120px; min-height:0; overflow:hidden; }
+.close .mosaic .tile{ display:block; width:123px; height:123px; min-height:0; overflow:hidden; }
 .turn{ transform-origin:60px 60px; } .motion .turn{ transition:transform .4s var(--hit); }
 .t-r{ fill:var(--crimson); stroke:var(--crimson); } .t-g{ fill:var(--graphite); stroke:var(--graphite); } .t-i{ fill:var(--ivory); stroke:var(--ivory); }
-.mosaic rect,.turn > *{ stroke:none; } .turn > .st{ fill:none; stroke:inherit; stroke-width:15; }
-@media (max-width:760px){ .close > .mosaic{ width:100%; min-height:0; aspect-ratio:5/3; } }
+.mosaic rect,.turn path,.turn circle{ stroke:none; } .turn .st{ fill:none; stroke:inherit; stroke-width:15; }
+.close .mosaic .phone{ display:none; }
+/* Phone: three whole rows of five tiles, wall to wall. Whole-pixel tiles leave no seams. */
+@media (max-width:760px){
+  .close > div:not(.mosaic){ justify-items:center; text-align:center; }
+  .close > .mosaic{ width:100%; min-height:0; aspect-ratio:5/3; }
+  .close .mosaic > svg{ inset:0 auto auto 0; width:100%; width:round(up, 100%, 5px); max-width:none; height:auto; aspect-ratio:5/4; }
+  .close .mosaic .phone{ display:block; }
+  .close .mosaic .wide{ display:none; }
+}
+
+
+/* Phone and tablet: no pointer, so what a desktop shows on hover is always visible.
+   One sign everywhere: a triangle means "tap here". Plain lists get squares instead. */
+@media (max-width:1000px){
+  a,button,summary{ -webkit-tap-highlight-color:transparent; }
+
+  .btn::after{ width:.62em; margin-left:.7em; background:var(--crimson); }
+  .btn-primary::after,.red .btn::after,.btn:active::after{ background:currentColor; }
+  .btn:hover::after{ width:.62em; margin-left:.7em; margin-right:0; }
+  dialog .btn[type="button"]::after,dialog .btn[type="button"]:hover::after{ display:none; }
+  .card .btn{ padding-inline:.5rem; white-space:nowrap; }
+
+  .nav-toggle::after{ content:""; display:inline-block; width:.8em; height:.7em; margin-left:.6em; background:var(--crimson); clip-path:polygon(0 0, 100% 0, 50% 100%); transition:transform .2s var(--hit); }
+  .nav-toggle[aria-expanded="true"]::after{ transform:rotate(180deg); }
+  .nav-toggle:active{ background:var(--ivory); color:var(--graphite); }
+
+  .panel::after,.panel i.arrow{ transform:none; }
+  .panel-price{ padding-right:4rem; }
+
+  .work-thumb{ clip-path:none; }
+  .work-row::after{
+    content:"View project"; grid-column:1/-1; justify-self:end; box-sizing:border-box; height:48px; margin-top:-48px; padding:0 3rem 0 1.1rem;
+    display:flex; align-items:center; font-weight:800; color:var(--ivory);
+    background:var(--crimson) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath fill='%23F1F0E9' d='M0 0L12 7L0 14Z'/%3E%3C/svg%3E") right 1.1rem center/12px 14px no-repeat;
+  }
+  a.work-row::after{ content:"Start a project"; }
+  .work-row:active .work-title{ color:var(--crimson); }
+
+  .costs a{ align-items:center; }
+  .costs a span:first-child{ margin-right:auto; }
+  .costs a::after{ content:""; flex:none; width:12px; height:16px; margin-left:-.5rem; background:var(--crimson); clip-path:polygon(0 0, 100% 50%, 0 100%); }
+  .costs a:active{ background:var(--crimson); border-color:var(--crimson); box-shadow:-1rem 0 0 var(--crimson), 1rem 0 0 var(--crimson); }
+  .costs a:active::after{ background:var(--ivory); }
+  .costs + .btn{ width:100%; padding-inline:.5rem; font-size:clamp(.78rem, 3.7vw, .95rem); white-space:nowrap; }
+
+  .faq summary:active{ color:var(--crimson); }
+
+  .site-footer ul{ gap:0 1.6rem; }
+  .site-footer ul a{ padding:.7rem 0; text-decoration:underline; text-decoration-color:var(--crimson); text-decoration-thickness:3px; text-underline-offset:.3em; }
+  .mail{ display:inline-block; padding:.6rem 0; }
+  .site-footer ul a:active,.mail:active{ color:var(--crimson); }
+
+  .ticks li::before{ top:.5em; width:.45rem; height:.45rem; clip-path:none; }
+}
