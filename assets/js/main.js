@@ -43,10 +43,10 @@
     return '<a class="btn" href="contact.html?service=' + encodeURIComponent(service) + "&amp;package=" + encodeURIComponent(pkg.id) +
       '" aria-label="Start a project: ' + esc(pkg.name) + '">Start a project</a>';
   }
-  function rows(service, list) {
+  /* Services page: one line per package, the details are on the pricing page. */
+  function picks(list) {
     return list.map(function (p) {
-      return '<article class="sheet-row"><div><h3>' + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p></div>" +
-        features(p.features) + '<div class="buy">' + price(p.price) + cta(service, p) + "</div></article>";
+      return '<li><a href="pricing.html#' + encodeURIComponent(p.id) + '"><b>' + esc(p.name) + "</b><span>" + esc(p.desc) + "</span></a></li>";
     }).join("");
   }
   function cards(service, list) {
@@ -63,8 +63,10 @@
   }
 
   function renderContent() {
-    fill("web-rows", rows("Web Development", WEB_PACKAGES));
-    fill("video-rows", rows("Video Production", VIDEO_PACKAGES));
+    fill("web-picks", picks(WEB_PACKAGES));
+    fill("video-picks", picks(VIDEO_PACKAGES));
+    fill("web-lowest", esc(lowest(WEB_PACKAGES)));
+    fill("video-lowest", esc(lowest(VIDEO_PACKAGES)));
     fill("web-cards", cards("Web Development", WEB_PACKAGES));
     fill("video-cards", cards("Video Production", VIDEO_PACKAGES));
     fill("web-from", "Starting from " + esc(lowest(WEB_PACKAGES)));

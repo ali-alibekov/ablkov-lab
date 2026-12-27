@@ -175,9 +175,9 @@ var PROJECTS = [
   {
     title: "ABLKOV LAB website",
     type: "Studio project",
-    image: "assets/img/work/home.webp?v=1227b",
+    image: "assets/img/work/home.webp?v=1227c",
     text: "The studio's own site: one variable typeface, three colours and an emblem that sets every angle.",
-    pages: [["assets/img/work/home-full.webp?v=1227b", 1440, 6296, "The whole home page of the ABLKOV LAB website"]]
+    pages: [["assets/img/work/home-full.webp?v=1227c", 1440, 6296, "The whole home page of the ABLKOV LAB website"]]
   },
   {
     title: "Constructed city",
