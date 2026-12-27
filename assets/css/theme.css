@@ -196,3 +196,9 @@ h3{ letter-spacing:-.01em; }
 .about .big{ font-size:clamp(1.6rem, 3.1vw, 3.1rem); font-weight:800; line-height:1.08; font-stretch:85%; max-width:24ch; }
 .about h2{ font-size:clamp(2.6rem, 5vw, 5.4rem); }
 .contact aside h2{ font-size:clamp(2.2rem, 3.8vw, 4rem); }
+
+/* The package chosen in the price list on the home page */
+.card{ scroll-margin-top:7rem; }
+.card:target{ box-shadow:inset 0 0 0 5px var(--crimson); }
+.card:target::before{ width:64px; height:64px; }
+@media (max-width:760px){ .card{ scroll-margin-top:0; } }

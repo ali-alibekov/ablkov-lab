@@ -8,12 +8,12 @@
     p.addEventListener("focus", function () { open(p); });
   });
 
-  function list(name, service, packages) {
+  function list(name, packages) {
     var ul = document.querySelector("[data-costs='" + name + "']");
     if (!ul) return;
     packages.forEach(function (p) {
       var li = document.createElement("li"), a = document.createElement("a");
-      a.href = "contact.html?service=" + encodeURIComponent(service) + "&package=" + encodeURIComponent(p.id);
+      a.href = "pricing.html#" + encodeURIComponent(p.id);
       [p.name, p.price].forEach(function (text) {
         var span = document.createElement("span");
         span.textContent = text;
@@ -23,8 +23,8 @@
       ul.append(li);
     });
   }
-  list("web", "Web Development", WEB_PACKAGES);
-  list("video", "Video Production", VIDEO_PACKAGES);
+  list("web", WEB_PACKAGES);
+  list("video", VIDEO_PACKAGES);
 
   /* A page being built: scroll position drives the drawing. */
   var build = document.querySelector("[data-build]");

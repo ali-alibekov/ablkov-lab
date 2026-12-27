@@ -51,7 +51,7 @@
   }
   function cards(service, list) {
     return list.map(function (p) {
-      return '<article class="card"><h3>' + esc(p.name) + "</h3>" + price(p.price) + '<p class="soft">' + esc(p.desc) + "</p>" +
+      return '<article class="card" id="' + esc(p.id) + '"><h3>' + esc(p.name) + "</h3>" + price(p.price) + '<p class="soft">' + esc(p.desc) + "</p>" +
         features(p.features) + cta(service, p) + "</article>";
     }).join("");
   }
