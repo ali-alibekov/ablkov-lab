@@ -7,9 +7,13 @@
 var SITE = {
   brand: "ABLKOV LAB",
   founder: "Ali Alibekov",
-  email: "valentinenoah166@gmail.com",
+  email: "alialibekov982@gmail.com",
   tagline: "Independent Digital & Creative Studio"
 };
+
+/* Address of the contact form at un-static.com, for example
+   "https://forms.un-static.com/forms/abc123". Empty: the form opens the visitor's email app. */
+var FORM_ENDPOINT = "https://forms.un-static.com/forms/e105e54405350fb8e9d95883f54f0314f20c4c16";
 
 /* Pricing note shown wherever packages are displayed. */
 var PRICING_NOTE = "All prices are starting estimates. Final pricing depends on project complexity, scope and agreed deliverables. Third-party services, hosting, domain registration and paid licenses are billed separately unless stated otherwise.";
@@ -171,9 +175,9 @@ var PROJECTS = [
   {
     title: "ABLKOV LAB website",
     type: "Studio project",
-    image: "assets/img/work/home.webp?v=1226c",
+    image: "assets/img/work/home.webp?v=1227a",
     text: "The studio's own site: one variable typeface, three colours and an emblem that sets every angle.",
-    pages: [["assets/img/work/home-full.webp?v=1226c", 1440, 6296, "The whole home page of the ABLKOV LAB website"]]
+    pages: [["assets/img/work/home-full.webp?v=1227a", 1440, 6296, "The whole home page of the ABLKOV LAB website"]]
   },
   {
     title: "Constructed city",

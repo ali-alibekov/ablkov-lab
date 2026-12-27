@@ -115,6 +115,12 @@
         return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
       }).join("");
     }
+    var submit = $("[type=submit]", form);
+    if (FORM_ENDPOINT) {
+      submit.textContent = "Send inquiry";
+      $("[data-send-note]", form).innerHTML = 'Delivered by <a href="https://un-static.com/" rel="nofollow">Un-static</a>, which keeps the inquiry on servers in Germany for 30 days.';
+    }
+
     options("service", SERVICE_OPTIONS);
     options("budget", BUDGET_OPTIONS);
 
@@ -156,19 +162,51 @@
       ]).join("\r\n");
       var subject = "Project inquiry: " + v("service");
 
-      /* No mail backend is configured, so never claim that anything was sent. */
-      status.hidden = false;
-      status.innerHTML = "<p><strong>Not sent yet.</strong> Your email app should open with this inquiry filled in. Press send there to deliver it.</p>" +
-        "<p>Nothing opened? Copy the inquiry and email it to " + esc(SITE.email) + ".</p>" +
-        '<button type="button" class="btn">Copy inquiry</button>';
-      $("button", status).addEventListener("click", function () {
-        var button = this;
-        navigator.clipboard.writeText("To: " + SITE.email + "\r\nSubject: " + subject + "\r\n\r\n" + body).then(
-          function () { button.textContent = "Copied"; },
-          function () { button.textContent = "Copy failed"; }
-        );
+      function say(html) {
+        status.hidden = false;
+        status.innerHTML = html;
+        var copy = $("[data-copy]", status);
+        if (copy) copy.addEventListener("click", function () {
+          navigator.clipboard.writeText("To: " + SITE.email + "\r\nSubject: " + subject + "\r\n\r\n" + body).then(
+            function () { copy.textContent = "Copied"; },
+            function () { copy.textContent = "Copy failed"; }
+          );
+        });
+      }
+      var mailto = "mailto:" + SITE.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      var copyButton = '<button type="button" class="btn" data-copy>Copy inquiry</button>';
+
+      /* Without a form service nothing is sent from here, so never claim that it was. */
+      if (!FORM_ENDPOINT) {
+        say("<p><strong>Not sent yet.</strong> Your email app should open with this inquiry filled in. Press send there to deliver it.</p>" +
+          "<p>Nothing opened? Copy the inquiry and email it to " + esc(SITE.email) + ".</p>" + copyButton);
+        location.href = mailto;
+        return;
+      }
+
+      if (submit.disabled) return;
+      submit.disabled = true;
+      submit.textContent = "Sending";
+      status.hidden = true;
+      var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+      fetch(FORM_ENDPOINT + "/ajax", {
+        method: "POST", signal: stop.signal,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: v("name"), email: v("email"), service: v("service"), "package": pkg ? pkg.name + " (from " + pkg.price + ")" : "",
+          budget: v("budget"), timeline: v("timeline") || "Not specified", description: v("description"), website: v("website")
+        })
+      }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.success) throw new Error("refused"); }); }).then(function () {
+        say("<p><strong>Sent.</strong> Your inquiry is on its way. The reply will come to " + esc(v("email")) + ".</p>");
+        form.reset(); pkg = null; chosen.hidden = true;
+      }).catch(function () {
+        say("<p><strong>We could not confirm that this was sent.</strong> What you wrote is still in the form. Try again, or email it to " + esc(SITE.email) + ".</p>" +
+          '<a class="btn" href="' + esc(mailto) + '">Open in email</a>' + copyButton);
+      }).then(function () {
+        clearTimeout(timer);
+        submit.disabled = false;
+        submit.textContent = "Send inquiry";
       });
-      location.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   }
 

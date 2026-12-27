@@ -241,6 +241,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{ outline-offset:
 .bad .err{ display:block; }
 .bad input,.bad select,.bad textarea{ border-color:var(--crimson); box-shadow:inset 6px 0 0 var(--crimson); }
 .chosen{ padding:.9rem 1.1rem; margin-bottom:1.5rem; border:var(--rule) solid var(--fg); border-left:10px solid var(--crimson); }
+.hp{ position:absolute; left:-10000px; }
 .send{ margin-top:1.75rem; display:grid; gap:1rem; justify-items:start; }
 .status{ padding:1.1rem 1.25rem; border:var(--rule) solid var(--fg); display:grid; gap:.9rem; justify-items:start; }
 .mail{ font-weight:700; font-size:clamp(1.1rem, 1.75vw, 1.5rem); letter-spacing:-.02em; overflow-wrap:anywhere; text-decoration:underline; text-decoration-color:var(--crimson); text-decoration-thickness:3px; text-underline-offset:.25em; }
