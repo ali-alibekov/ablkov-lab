@@ -4,6 +4,19 @@
    No build step required — this file is loaded directly by the browser.
    ========================================================================== */
 
+/* Text in the page language. English is the source; nl/ and fr/ load assets/js/lang-*.js,
+   which tools/build_languages.py writes. Prices are formatted for the language as well. */
+function t(text) {
+  var lang = window.LANG, s = String(text == null ? "" : text);
+  if (!lang) return s;
+  if (Object.prototype.hasOwnProperty.call(lang.text, s)) return lang.text[s];
+  return s.replace(/\u20ac(\d[\d,]*)/g, function (_, n) {
+    return lang.code === "fr" ? n.replace(/,/g, "\u202f") + "\u00a0\u20ac" : "\u20ac" + n.replace(/,/g, ".");
+  });
+}
+/* Pages in nl/ and fr/ are one folder deeper. */
+function asset(path) { return (window.LANG ? "../" : "") + path; }
+
 var SITE = {
   brand: "ABLKOV LAB",
   founder: "Ali Alibekov",
@@ -241,9 +254,9 @@ var PROJECTS = [
   {
     title: "ABLKOV LAB website",
     type: "Studio project",
-    image: "assets/img/work/home.webp?v=1229a",
+    image: "assets/img/work/home.webp?v=1229b",
     text: "The studio's own site: one variable typeface, three colours and an emblem that sets every angle.",
-    pages: [["assets/img/work/home-full.webp?v=1229a", 1440, 6296, "The whole home page of the ABLKOV LAB website"]]
+    pages: [["assets/img/work/home-full.webp?v=1229b", 1440, 6296, "The whole home page of the ABLKOV LAB website"]]
   },
   {
     title: "Constructed city",

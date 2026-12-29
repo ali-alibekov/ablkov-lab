@@ -10,6 +10,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function tx(value) { return esc(t(value)); }
   function fill(name, html) {
     $$("[data-render='" + name + "']").forEach(function (el) { el.innerHTML = html; });
   }
@@ -22,7 +23,7 @@
       menu.classList.toggle("open", open);
       document.body.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.textContent = open ? "Close" : "Menu";
+      toggle.textContent = t(open ? "Close" : "Menu");
     }
     toggle.addEventListener("click", function () { set(!menu.classList.contains("open")); });
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
@@ -34,24 +35,24 @@
 
   /* Packages ------------------------------------------------------------ */
   function price(value) {
-    return '<p class="price"><small>Starting from</small><strong>' + esc(value) + "</strong></p>";
+    return '<p class="price"><small>' + tx("Starting from") + "</small><strong>" + tx(value) + "</strong></p>";
   }
   function features(list) {
-    return '<ul class="ticks">' + list.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>";
+    return '<ul class="ticks">' + list.map(function (f) { return "<li>" + tx(f) + "</li>"; }).join("") + "</ul>";
   }
   function cta(service, pkg) {
     return '<a class="btn" href="contact.html?service=' + encodeURIComponent(service) + "&amp;package=" + encodeURIComponent(pkg.id) +
-      '" aria-label="Start a project: ' + esc(pkg.name) + '">Start a project</a>';
+      '" aria-label="' + tx("Start a project") + ": " + tx(pkg.name) + '">' + tx("Start a project") + "</a>";
   }
   /* Services page: one line per package, the details are on the pricing page. */
   function picks(list) {
     return list.map(function (p) {
-      return '<li><a href="pricing.html#' + encodeURIComponent(p.id) + '"><b>' + esc(p.name) + "</b><span>" + esc(p.desc) + "</span></a></li>";
+      return '<li><a href="pricing.html#' + encodeURIComponent(p.id) + '"><b>' + tx(p.name) + "</b><span>" + tx(p.desc) + "</span></a></li>";
     }).join("");
   }
   function cards(service, list) {
     return list.map(function (p) {
-      return '<article class="card" id="' + esc(p.id) + '"><h3>' + esc(p.name) + "</h3>" + price(p.price) + '<p class="soft">' + esc(p.desc) + "</p>" +
+      return '<article class="card" id="' + esc(p.id) + '"><h3>' + tx(p.name) + "</h3>" + price(p.price) + '<p class="soft">' + tx(p.desc) + "</p>" +
         features(p.features) + cta(service, p) + "</article>";
     }).join("");
   }
@@ -65,25 +66,25 @@
   function renderContent() {
     fill("web-picks", picks(WEB_PACKAGES));
     fill("video-picks", picks(VIDEO_PACKAGES));
-    fill("web-lowest", esc(lowest(WEB_PACKAGES)));
-    fill("video-lowest", esc(lowest(VIDEO_PACKAGES)));
+    fill("web-lowest", tx(lowest(WEB_PACKAGES)));
+    fill("video-lowest", tx(lowest(VIDEO_PACKAGES)));
     fill("web-cards", cards("Web Development", WEB_PACKAGES));
     fill("video-cards", cards("Video Production", VIDEO_PACKAGES));
-    fill("web-from", "Starting from " + esc(lowest(WEB_PACKAGES)));
-    fill("video-from", "Starting from " + esc(lowest(VIDEO_PACKAGES)));
-    fill("web-note", esc(WEB_FOOTNOTE));
-    fill("video-note", esc(VIDEO_FOOTNOTE));
-    fill("pricing-note", esc(PRICING_NOTE));
-    fill("digital-title", esc(DIGITAL_SOLUTIONS.title));
-    fill("digital-desc", esc(DIGITAL_SOLUTIONS.desc));
-    fill("digital-price", esc(DIGITAL_SOLUTIONS.price));
-    fill("digital-cta", esc(DIGITAL_SOLUTIONS.cta));
-    fill("digital-examples", DIGITAL_SOLUTIONS.examples.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join(""));
+    fill("web-from", tx("Starting from") + " " + tx(lowest(WEB_PACKAGES)));
+    fill("video-from", tx("Starting from") + " " + tx(lowest(VIDEO_PACKAGES)));
+    fill("web-note", tx(WEB_FOOTNOTE));
+    fill("video-note", tx(VIDEO_FOOTNOTE));
+    fill("pricing-note", tx(PRICING_NOTE));
+    fill("digital-title", tx(DIGITAL_SOLUTIONS.title));
+    fill("digital-desc", tx(DIGITAL_SOLUTIONS.desc));
+    fill("digital-price", tx(DIGITAL_SOLUTIONS.price));
+    fill("digital-cta", tx(DIGITAL_SOLUTIONS.cta));
+    fill("digital-examples", DIGITAL_SOLUTIONS.examples.map(function (e) { return "<li>" + tx(e) + "</li>"; }).join(""));
     fill("extras", EXTRAS.map(function (e) {
-      return "<li><span>" + esc(e.name) + "</span><span>from " + esc(e.price) + "</span></li>";
+      return "<li><span>" + tx(e.name) + "</span><span>" + tx("from") + " " + tx(e.price) + "</span></li>";
     }).join(""));
     fill("process", PROCESS.map(function (s) {
-      return '<li class="step"><b aria-hidden="true">' + esc(s.num) + "</b><h3>" + esc(s.title) + "</h3><p>" + esc(s.desc) + "</p></li>";
+      return '<li class="step"><b aria-hidden="true">' + esc(s.num) + "</b><h3>" + tx(s.title) + "</h3><p>" + tx(s.desc) + "</p></li>";
     }).join(""));
     $$("[data-email]").forEach(function (a) { a.href = "mailto:" + SITE.email; a.textContent = SITE.email; });
     $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -92,15 +93,15 @@
     var work = $("[data-work]");
     if (work && PROJECTS.length) {
       var row = function (p, i) {
-        return '<span class="work-num" aria-hidden="true"><b>' + ("0" + (i + 1)).slice(-2) + '</b><i></i></span><span class="work-title">' + esc(p.title) + '</span><span class="work-meta">' + esc(p.type) + "</span>" +
-          '<img class="work-thumb" src="' + esc(p.image) + '" width="1440" height="900" loading="lazy" decoding="async" alt="">';
+        return '<span class="work-num" aria-hidden="true"><b>' + ("0" + (i + 1)).slice(-2) + '</b><i></i></span><span class="work-title">' + tx(p.title) + '</span><span class="work-meta">' + tx(p.type) + "</span>" +
+          '<img class="work-thumb" src="' + esc(asset(p.image)) + '" width="1440" height="900" loading="lazy" decoding="async" alt="">';
       };
       fill("projects", PROJECTS.map(function (p, i) {
         return "<li>" + (p.link ? '<a class="work-row" href="' + esc(p.link) + '">' + row(p, i) + "</a>"
           : '<button class="work-row" type="button" aria-haspopup="dialog">' + row(p, i) + "</button>") + "</li>";
       }).join(""));
       fill("previews", PROJECTS.map(function (p, i) {
-        return '<img class="' + (i ? "" : "is-on") + '" src="' + esc(p.image) + '" width="1440" height="900" loading="lazy" decoding="async" alt="">';
+        return '<img class="' + (i ? "" : "is-on") + '" src="' + esc(asset(p.image)) + '" width="1440" height="900" loading="lazy" decoding="async" alt="">';
       }).join(""));
       work.hidden = false;
     }
@@ -113,14 +114,15 @@
     var status = $(".status", form), chosen = $(".chosen", form), query = new URLSearchParams(location.search);
 
     function options(id, list) {
-      form.elements[id].innerHTML = '<option value="">Select an option</option>' + list.map(function (o) {
-        return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
+      form.elements[id].innerHTML = '<option value="">' + tx("Select an option") + "</option>" + list.map(function (o) {
+        return '<option value="' + esc(o) + '">' + tx(o) + "</option>";
       }).join("");
     }
     var submit = $("[type=submit]", form);
     if (FORM_ENDPOINT) {
-      submit.textContent = "Send inquiry";
-      $("[data-send-note]", form).innerHTML = 'Delivered by <a href="https://un-static.com/" rel="nofollow">Un-static</a>, which keeps the inquiry on servers in Germany for 30 days.';
+      submit.textContent = t("Send inquiry");
+      $("[data-send-note]", form).innerHTML = tx("Delivered by Un-static, which keeps the inquiry on servers in Germany for 30 days.")
+        .replace("Un-static", '<a href="https://un-static.com/" rel="nofollow">Un-static</a>');
     }
 
     options("service", SERVICE_OPTIONS);
@@ -134,8 +136,8 @@
     function label(p) { return p.name + (p.price ? " (from " + p.price + ")" : " (price to be quoted)"); }
     if (pkg) {
       chosen.hidden = false;
-      chosen.textContent = sum ? "Your estimate: " + (sum.price ? "from " + sum.price : "to be quoted") + ". " + sum.summary + "."
-        : "Selected package: " + pkg.name + ", starting from " + pkg.price;
+      chosen.textContent = sum ? t("Your estimate:") + " " + (sum.price ? t("from") + " " + t(sum.price) : t("to be quoted")) + ". " + sum.shown + "."
+        : t("Selected package:") + " " + t(pkg.name) + ", " + t("from") + " " + t(pkg.price);
       /* A different service means the package no longer applies. */
       form.elements.service.addEventListener("change", function () { pkg = null; chosen.hidden = true; });
     }
@@ -143,7 +145,7 @@
     function check(field) {
       var value = field.value.trim(), message = "";
       if (field.required && !value) message = field.dataset.empty;
-      else if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) message = "Enter a full email address, like name@company.com.";
+      else if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) message = t("Enter a full email address, like name@company.com.");
       field.closest(".fld").classList.toggle("bad", !!message);
       field.setAttribute("aria-invalid", String(!!message));
       $("#" + field.id + "-err").textContent = message;
@@ -175,25 +177,25 @@
         var copy = $("[data-copy]", status);
         if (copy) copy.addEventListener("click", function () {
           navigator.clipboard.writeText("To: " + SITE.email + "\r\nSubject: " + subject + "\r\n\r\n" + body).then(
-            function () { copy.textContent = "Copied"; },
-            function () { copy.textContent = "Copy failed"; }
+            function () { copy.textContent = t("Copied"); },
+            function () { copy.textContent = t("Copy failed"); }
           );
         });
       }
       var mailto = "mailto:" + SITE.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      var copyButton = '<button type="button" class="btn" data-copy>Copy inquiry</button>';
+      var copyButton = '<button type="button" class="btn" data-copy>' + tx("Copy inquiry") + "</button>";
 
       /* Without a form service nothing is sent from here, so never claim that it was. */
       if (!FORM_ENDPOINT) {
-        say("<p><strong>Not sent yet.</strong> Your email app should open with this inquiry filled in. Press send there to deliver it.</p>" +
-          "<p>Nothing opened? Copy the inquiry and email it to " + esc(SITE.email) + ".</p>" + copyButton);
+        say("<p><strong>" + tx("Not sent yet.") + "</strong> " + tx("Your email app should open with this inquiry filled in. Press send there to deliver it.") + "</p>" +
+          "<p>" + tx("Nothing opened? Copy the inquiry and email it to") + " " + esc(SITE.email) + ".</p>" + copyButton);
         location.href = mailto;
         return;
       }
 
       if (submit.disabled) return;
       submit.disabled = true;
-      submit.textContent = "Sending";
+      submit.textContent = t("Sending");
       status.hidden = true;
       var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
       fetch(FORM_ENDPOINT + "/ajax", {
@@ -201,21 +203,25 @@
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: v("name"), email: v("email"), service: v("service"), "package": pkg ? label(pkg) : "",
-          budget: v("budget"), timeline: v("timeline") || "Not specified", description: v("description"), website: v("website")
+          budget: v("budget"), timeline: v("timeline") || "Not specified", description: v("description"), website: v("website"),
+          language: { nl: "Dutch", fr: "French" }[document.documentElement.lang] || "English"
         })
       }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.success) throw new Error("refused"); }); }).then(function () {
-        say("<p><strong>Sent.</strong> Your inquiry is on its way. The reply will come to " + esc(v("email")) + ".</p>");
+        say("<p><strong>" + tx("Sent.") + "</strong> " + tx("Your inquiry is on its way. The reply will come to") + " " + esc(v("email")) + ".</p>");
         form.reset(); pkg = null; chosen.hidden = true;
       }).catch(function () {
-        say("<p><strong>We could not confirm that this was sent.</strong> What you wrote is still in the form. Try again, or email it to " + esc(SITE.email) + ".</p>" +
-          '<a class="btn" href="' + esc(mailto) + '">Open in email</a>' + copyButton);
+        say("<p><strong>" + tx("We could not confirm that this was sent.") + "</strong> " + tx("What you wrote is still in the form. Try again, or email it to") + " " + esc(SITE.email) + ".</p>" +
+          '<a class="btn" href="' + esc(mailto) + '">' + tx("Open in email") + "</a>" + copyButton);
       }).then(function () {
         clearTimeout(timer);
         submit.disabled = false;
-        submit.textContent = "Send inquiry";
+        submit.textContent = t("Send inquiry");
       });
     });
   }
+
+  /* Changing the language keeps the chosen package or estimate. */
+  $$(".langs a").forEach(function (a) { a.addEventListener("click", function () { a.search = location.search; a.hash = location.hash; }); });
 
   initNav();
   renderContent();

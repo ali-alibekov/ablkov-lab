@@ -27,7 +27,9 @@ var Estimate = (function () {
     if (open) lines.forEach(function (l) { l.value = l.option.quote ? l.value : ""; });
     return {
       lines: lines, quoted: quoted, price: open ? "" : euro(total),
-      summary: lines.map(function (l) { return l.option.say || l.option.name; }).join(", ")
+      /* The studio reads English, the visitor reads the page language. */
+      summary: lines.map(function (l) { return l.option.say || l.option.name; }).join(", "),
+      shown: lines.map(function (l) { return t(l.option.say || l.option.name); }).join(", ")
     };
   }
   return { from: from };
@@ -49,7 +51,7 @@ var Estimate = (function () {
   var nav = make("ol", "calc-nav"), form = make("form", "calc-form");
   form.noValidate = true;
   var tabs = CALC.map(function (s) { return s.title; }).concat("Price").map(function (title, i) {
-    var li = make("li"), b = make("button", "", title);
+    var li = make("li"), b = make("button", "", t(title));
     b.type = "button";
     b.addEventListener("click", function () { show(i); });
     li.appendChild(b); nav.appendChild(li);
@@ -60,11 +62,11 @@ var Estimate = (function () {
     var wrap = make("div", "calc-step");
     s.groups.forEach(function (g) {
       var set = make("fieldset"), err = make("p", "calc-err");
-      var legend = make("legend", "", g.label);
+      var legend = make("legend", "", t(g.label));
       legend.tabIndex = -1;
       set.appendChild(legend);
       err.id = "calc-" + g.id + "-err"; err.setAttribute("role", "alert");
-      if (g.hint) set.appendChild(make("p", "soft", g.hint));
+      if (g.hint) set.appendChild(make("p", "soft", t(g.hint)));
       var list = make("div", "calc-options");
       g.options.forEach(function (o) {
         var label = make("label"), input = make("input"), text = make("span");
@@ -72,9 +74,9 @@ var Estimate = (function () {
         input.name = "calc-" + g.id; input.value = o.id;
         input.setAttribute("aria-describedby", err.id);
         input.addEventListener("change", function () { err.textContent = ""; });
-        text.appendChild(make("b", "", o.name));
-        if (o.text) text.appendChild(make("small", "", o.text));
-        if (o.quote && g.many) text.appendChild(make("small", "", "Quoted separately."));
+        text.appendChild(make("b", "", t(o.name)));
+        if (o.text) text.appendChild(make("small", "", t(o.text)));
+        if (o.quote && g.many) text.appendChild(make("small", "", t("Quoted separately.")));
         label.appendChild(input); label.appendChild(text); list.appendChild(label);
       });
       set.appendChild(list); set.appendChild(err); wrap.appendChild(set);
@@ -85,7 +87,7 @@ var Estimate = (function () {
   var result = make("div", "calc-step calc-result");
   form.appendChild(result); steps.push(result);
 
-  var bar = make("div", "btns"), back = make("button", "btn", "Back"), next = make("button", "btn btn-primary", "Continue");
+  var bar = make("div", "btns"), back = make("button", "btn", t("Back")), next = make("button", "btn btn-primary", t("Continue"));
   back.type = "button";
   bar.appendChild(back); bar.appendChild(next); form.appendChild(bar);
   box.appendChild(nav); box.appendChild(form);
@@ -105,24 +107,24 @@ var Estimate = (function () {
     var picked = ids(), e = Estimate.from(picked);
     result.textContent = "";
     if (!e) return;
-    var h = make("h3", "", e.price ? "Your website starts from" : "This one needs a quote");
+    var h = make("h3", "", t(e.price ? "Your website starts from" : "This one needs a quote"));
     h.tabIndex = -1;
     result.appendChild(h);
-    if (e.price) result.appendChild(make("p", "calc-total", e.price));
-    var note = e.price ? "This is an estimate. You get a final quote once the scope is agreed." : "Send us your choices and we will work out the price with you.";
-    if (e.price && e.quoted.length) note = "Not in this sum, quoted separately: " + e.quoted.join(", ") + ". " + note;
+    if (e.price) result.appendChild(make("p", "calc-total", t(e.price)));
+    var note = t(e.price ? "This is an estimate. You get a final quote once the scope is agreed." : "Send us your choices and we will work out the price with you.");
+    if (e.price && e.quoted.length) note = t("Not in this sum, quoted separately:") + " " + e.quoted.map(t).join(", ") + ". " + note;
     result.appendChild(make("p", "", note));
     var list = make("ul", "calc-lines");
     e.lines.forEach(function (l) {
       var li = make("li"), name = make("span");
-      if (!l.group.many) name.appendChild(make("small", "", l.group.label));
-      name.appendChild(document.createTextNode(l.option.name));
-      li.appendChild(name); li.appendChild(make("span", "", l.value)); list.appendChild(li);
+      if (!l.group.many) name.appendChild(make("small", "", t(l.group.label)));
+      name.appendChild(document.createTextNode(t(l.option.name)));
+      li.appendChild(name); li.appendChild(make("span", "", t(l.value))); list.appendChild(li);
     });
     result.appendChild(list);
-    var go = make("a", "btn btn-primary", "Continue to the form");
+    var go = make("a", "btn btn-primary", t("Continue to the form"));
     go.href = "contact.html?service=Web%20Development&estimate=" + picked.join(".");
-    var again = make("button", "btn", "Start over");
+    var again = make("button", "btn", t("Start over"));
     again.type = "button";
     again.addEventListener("click", function () { form.reset(); reached = 0; show(0); });
     var row = make("div", "btns");
@@ -135,7 +137,7 @@ var Estimate = (function () {
       var gaps = missing(s);
       if (gaps.length) {
         if (s !== step) paint(s);
-        gaps.forEach(function (g) { document.getElementById("calc-" + g.id + "-err").textContent = "Choose one option to continue."; });
+        gaps.forEach(function (g) { document.getElementById("calc-" + g.id + "-err").textContent = t("Choose one option to continue."); });
         form.querySelector("[name='calc-" + gaps[0].id + "']").focus();
         return;
       }
@@ -156,7 +158,7 @@ var Estimate = (function () {
     });
     back.hidden = i === 0;
     next.hidden = i === last;
-    next.textContent = i === last - 1 ? "See the price" : "Continue";
+    next.textContent = t(i === last - 1 ? "See the price" : "Continue");
   }
 
   back.addEventListener("click", function () { show(step - 1); });

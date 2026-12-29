@@ -16,7 +16,7 @@
       a.href = "pricing.html#" + encodeURIComponent(p.id);
       [p.name, p.price].forEach(function (text) {
         var span = document.createElement("span");
-        span.textContent = text;
+        span.textContent = t(text);
         a.append(span, " ");
       });
       li.append(a);

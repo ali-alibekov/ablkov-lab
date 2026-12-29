@@ -1,0 +1,307 @@
+# English | Dutch | French. One text per line. Read by build_languages.py.
+# In French a space before ? ! : ; becomes a non-breaking one by itself.
+ABLKOV LAB &#124; Independent Digital &amp; Creative Studio | ABLKOV LAB &#124; Onafhankelijke digitale &amp; creatieve studio | ABLKOV LAB &#124; Studio numérique &amp; créatif indépendant
+Web development, video production and digital solutions for ambitious businesses in Belgium, Europe and beyond. | Websites, videomontage en digitale oplossingen voor ambitieuze bedrijven in België, Europa en daarbuiten. | Sites web, montage vidéo et solutions numériques pour les entreprises ambitieuses en Belgique, en Europe et ailleurs.
+Services &#124; ABLKOV LAB | Diensten &#124; ABLKOV LAB | Services &#124; ABLKOV LAB
+Pricing &#124; ABLKOV LAB | Prijzen &#124; ABLKOV LAB | Tarifs &#124; ABLKOV LAB
+About &#124; ABLKOV LAB | Over ons &#124; ABLKOV LAB | À propos &#124; ABLKOV LAB
+Contact &#124; ABLKOV LAB | Contact &#124; ABLKOV LAB | Contact &#124; ABLKOV LAB
+Web development, video production and custom digital projects from ABLKOV LAB, with clear packages and starting prices. | Websites, videomontage en digitale projecten op maat van ABLKOV LAB, met duidelijke pakketten en vanafprijzen. | Sites web, montage vidéo et projets numériques sur mesure par ABLKOV LAB, avec des formules claires et des prix de départ.
+Starting prices for ABLKOV LAB web development and video production packages, optional extras and custom quotes. | Vanafprijzen voor websites en videomontage van ABLKOV LAB, met extra opties en offertes op maat. | Prix de départ des sites web et du montage vidéo chez ABLKOV LAB, options et devis sur mesure.
+ABLKOV LAB is a small independent studio in Ghent, founded by Ali Alibekov. Websites, video editing and automation. | ABLKOV LAB is een kleine onafhankelijke studio in Gent, opgericht door Ali Alibekov. Websites, videomontage en automatisering. | ABLKOV LAB est un petit studio indépendant à Gand, fondé par Ali Alibekov. Sites web, montage vidéo et automatisation.
+Start a project with ABLKOV LAB: send a project inquiry or email the studio directly. | Start een project met ABLKOV LAB: stuur een aanvraag of mail de studio rechtstreeks. | Démarrez un projet avec ABLKOV LAB : envoyez une demande ou écrivez directement au studio.
+
+# Header and footer
+Skip to content | Naar de inhoud | Aller au contenu
+Primary | Hoofdmenu | Menu principal
+ABLKOV LAB, home | ABLKOV LAB, startpagina | ABLKOV LAB, accueil
+Home | Home | Accueil
+Services | Diensten | Services
+Pricing | Prijzen | Tarifs
+About | Over ons | À propos
+Contact | Contact | Contact
+Start a project | Start een project | Démarrer un projet
+Menu | Menu | Menu
+Close | Sluiten | Fermer
+Language | Taal | Langue
+Independent digital and creative studio founded by Ali Alibekov. | Onafhankelijke digitale en creatieve studio, opgericht door Ali Alibekov. | Studio numérique et créatif indépendant, fondé par Ali Alibekov.
+
+# Home
+We build | Wij maken | Nous créons
+websites and | websites en | des sites web et
+edit videos. | monteren video's. | montons des vidéos.
+For businesses in Belgium, across Europe and beyond. We also automate routine work and connect the tools you use. | Voor bedrijven in België, Europa en daarbuiten. We automatiseren ook routinewerk en koppelen de tools die je gebruikt. | Pour les entreprises en Belgique, en Europe et ailleurs. Nous automatisons aussi les tâches répétitives et relions vos outils.
+Explore services | Bekijk de diensten | Voir les services
+Pause animations | Animaties pauzeren | Mettre les animations en pause
+Web Development | Websites | Sites web
+Video Production | Videomontage | Montage vidéo
+Digital Solutions | Digitale oplossingen | Solutions numériques
+Custom-designed, responsive websites, from a single landing page to a larger build with room to expand. | Websites met een eigen ontwerp, voor elk scherm: van één landingspagina tot een grotere site die kan meegroeien. | Des sites au design sur mesure, adaptés à tous les écrans : d'une simple page à un site plus grand, prêt à évoluer.
+Editing for short-form clips, social packs, YouTube videos and promotional films. | Montage van korte clips, pakketten voor sociale media, YouTube-video's en promofilms. | Montage de clips courts, de packs pour les réseaux sociaux, de vidéos YouTube et de films promotionnels.
+Custom projects around your workflow: integrations, process automation and tailored tools. | Projecten op maat van je manier van werken: koppelingen, automatisering en eigen tools. | Des projets adaptés à votre façon de travailler : intégrations, automatisation et outils sur mesure.
+How a page comes together | Zo ontstaat een pagina | Comment naît une page
+Structure first | Eerst de structuur | D'abord la structure
+What visitors need to see, and in what order. Every section gets a place before anything gets a colour. | Wat bezoekers moeten zien, en in welke volgorde. Elk onderdeel krijgt een plaats voordat iets een kleur krijgt. | Ce que les visiteurs doivent voir, et dans quel ordre. Chaque partie trouve sa place avant de recevoir une couleur.
+Then the design | Dan het ontwerp | Puis le design
+Type, colour and imagery made for your business, built on the agreed structure. | Letters, kleur en beeld voor jouw bedrijf, gebouwd op de afgesproken structuur. | Typographie, couleurs et images pensées pour votre entreprise, sur la structure convenue.
+Then every screen | Dan elk scherm | Puis chaque écran
+The layout is rebuilt for phones, so it reads just as clearly in one hand. | De indeling wordt opnieuw opgebouwd voor de telefoon, zodat alles ook daar vlot leest. | La mise en page est refaite pour le téléphone, pour une lecture tout aussi claire.
+A poster of towers, beams and discs drawn as lines, then filled with colour, then shown on a phone as well | Een affiche met torens, balken en schijven: eerst in lijnen, dan in kleur, dan ook op een telefoon | Une affiche de tours, de poutres et de disques : d'abord en lignes, puis en couleurs, puis aussi sur un téléphone
+YOUR NEXT WEBSITE | JE NIEUWE WEBSITE | VOTRE FUTUR SITE WEB
+YOUR NEXT | JE NIEUWE | VOTRE FUTUR
+WEBSITE | WEBSITE | SITE WEB
+From discovery to handover | Van kennismaking tot oplevering | De la découverte à la livraison
+Selected work | Geselecteerd werk | Projets choisis
+What it costs | Wat het kost | Combien ça coûte
+Every package has a starting price. You get a final quote once the scope is agreed. | Elk pakket heeft een vanafprijs. Je krijgt een definitieve offerte zodra we de omvang hebben afgesproken. | Chaque formule a un prix de départ. Vous recevez un devis définitif une fois le contenu du projet convenu.
+Websites | Websites | Sites web
+Video | Video | Vidéo
+See what each package includes | Bekijk wat elk pakket bevat | Voir le contenu des formules
+Good to know before you write | Goed om te weten voor je schrijft | Bon à savoir avant d'écrire
+What do I send for a video? | Wat stuur ik op voor een video? | Que dois-je envoyer pour une vidéo ?
+The original footage and any materials you want used. Video packages assume you supply them, unless we agree otherwise. | Het originele beeldmateriaal en alles wat je erin wilt. Bij videopakketten lever jij dat aan, tenzij we iets anders afspreken. | Les images d'origine et tout ce que vous voulez y voir. Pour les formules vidéo, c'est vous qui les fournissez, sauf accord contraire.
+How many revisions are included? | Hoeveel correctierondes zijn inbegrepen? | Combien de révisions sont comprises ?
+Website packages include two rounds. Video packages include one, and the Social Media Pack includes one per video. | Websitepakketten bevatten er twee. Videopakketten bevatten er één, en het Social Media Pack één per video. | Les formules de site web en comprennent deux. Les formules vidéo en comprennent une, et le Pack réseaux sociaux une par vidéo.
+Are hosting and a domain included? | Zijn hosting en een domeinnaam inbegrepen? | L'hébergement et le nom de domaine sont-ils compris ?
+No. Hosting, domain registration, paid licenses and other third-party services are billed separately unless stated otherwise. | Nee. Hosting, domeinregistratie, betaalde licenties en andere diensten van derden worden apart aangerekend, tenzij anders vermeld. | Non. L'hébergement, le nom de domaine, les licences payantes et les autres services de tiers sont facturés à part, sauf mention contraire.
+What can change the price? | Wat kan de prijs veranderen? | Qu'est-ce qui peut changer le prix ?
+Project complexity, scope and the agreed deliverables. E-commerce and complex integrations are quoted separately. | De complexiteit en omvang van het project en wat we afspreken op te leveren. Voor webshops en complexe koppelingen maken we een aparte offerte. | La complexité du projet, son ampleur et les livrables convenus. L'e-commerce et les intégrations complexes font l'objet d'un devis séparé.
+Have a project in mind? | Heb je een project in gedachten? | Un projet en tête ?
+
+# Services
+Websites, video and custom digital projects. See what we do and which package fits. | Websites, video en digitale projecten op maat. Bekijk wat we doen en welk pakket past. | Sites web, vidéo et projets numériques sur mesure. Découvrez ce que nous faisons et la formule qui vous convient.
+Custom-designed, responsive websites with a clear structure and the SEO basics in place. | Websites met een eigen ontwerp, voor elk scherm, met een duidelijke structuur en de basis voor SEO. | Des sites au design sur mesure, adaptés à tous les écrans, avec une structure claire et les bases du SEO.
+What you get | Wat je krijgt | Ce que vous recevez
+The same base, whatever the size. | Dezelfde basis, hoe groot de site ook is. | La même base, quelle que soit la taille.
+Custom visual design | Visueel ontwerp op maat | Design visuel sur mesure
+Layouts for desktop and phone | Indeling voor computer en telefoon | Mise en page pour ordinateur et téléphone
+Clear content structure | Duidelijke structuur van de inhoud | Structure claire du contenu
+SEO basics | Basis voor SEO | Bases du SEO
+Two revision rounds | Twee correctierondes | Deux séries de révisions
+Starting from | Vanaf | À partir de
+See website packages | Bekijk de websitepakketten | Voir les formules de site web
+Which one fits | Welk pakket past | Quelle formule choisir
+You supply the footage. The studio handles the cut, colour, sound and captions. | Jij levert het beeldmateriaal. De studio doet de montage, kleur, geluid en ondertitels. | Vous fournissez les images. Le studio s'occupe du montage, des couleurs, du son et des sous-titres.
+What we do | Wat we doen | Ce que nous faisons
+The exact list depends on the package. | De precieze lijst hangt af van het pakket. | La liste exacte dépend de la formule.
+Cutting and pacing | Montage en ritme | Montage et rythme
+Colour correction | Kleurcorrectie | Correction des couleurs
+Audio cleanup | Geluid opschonen | Nettoyage du son
+Captions | Ondertitels | Sous-titres
+At least one revision round | Minstens één correctieronde | Au moins une série de révisions
+See video packages | Bekijk de videopakketten | Voir les formules vidéo
+Discuss your project | Bespreek je project | Parler de votre projet
+Not sure which one fits? | Twijfel je welk pakket past? | Vous hésitez entre les formules ?
+
+# Pricing
+Work out your price | Bereken je prijs | Calculer votre prix
+Work out your website price | Bereken de prijs van je website | Calculez le prix de votre site
+Answer a few questions and see what your website would cost. No contact details needed. | Beantwoord een paar vragen en zie wat je website zou kosten. Contactgegevens zijn niet nodig. | Répondez à quelques questions et voyez ce que coûterait votre site. Aucune coordonnée n'est demandée.
+Billed by the hour. We agree the scope before the work starts. | Per uur aangerekend. We spreken de omvang af voordat het werk begint. | Facturé à l'heure. Nous convenons du contenu avant de commencer.
+What this covers | Wat hieronder valt | Ce que cela comprend
+Optional extras | Extra opties | Options
+Ready to scope your project? | Klaar om je project te bespreken? | Prêt à définir votre projet ?
+
+# About
+An independent studio | Een onafhankelijke studio | Un studio indépendant
+ABLKOV LAB is a small team in Ghent. We build websites, edit videos and automate routine work. | ABLKOV LAB is een klein team in Gent. We maken websites, monteren video's en automatiseren routinewerk. | ABLKOV LAB est une petite équipe à Gand. Nous créons des sites web, montons des vidéos et automatisons les tâches répétitives.
+The studio is new and we are building our portfolio. Different people on the team lead different projects. Starting prices are on the site, so you know roughly what a project costs before you write. | De studio is nieuw en we bouwen ons portfolio op. Verschillende mensen in het team leiden verschillende projecten. De vanafprijzen staan op de site, zodat je al ongeveer weet wat een project kost voor je schrijft. | Le studio est nouveau et nous construisons notre portfolio. Au sein de l'équipe, différentes personnes dirigent différents projets. Les prix de départ sont sur le site : vous savez à peu près ce que coûte un projet avant d'écrire.
+Founder | Oprichter | Fondateur
+Studied web design. Speaks English, Dutch and Russian. Works with businesses in Belgium, across Europe and internationally. | Studeerde webdesign. Spreekt Engels, Nederlands en Russisch. Werkt met bedrijven in België, in heel Europa en internationaal. | A étudié le webdesign. Parle anglais, néerlandais et russe. Travaille avec des entreprises en Belgique, dans toute l'Europe et à l'international.
+Want to work together? | Wil je samenwerken? | Envie de travailler ensemble ?
+
+# Contact
+Tell us what you need. We reply by email within two days. | Vertel ons wat je nodig hebt. We antwoorden binnen twee dagen per mail. | Dites-nous ce dont vous avez besoin. Nous répondons par e-mail dans les deux jours.
+Full name | Volledige naam | Nom complet
+Enter your name. | Vul je naam in. | Indiquez votre nom.
+Email address | E-mailadres | Adresse e-mail
+Enter your email address. | Vul je e-mailadres in. | Indiquez votre adresse e-mail.
+Service required | Gewenste dienst | Service souhaité
+Choose a service. | Kies een dienst. | Choisissez un service.
+Estimated budget | Geschat budget | Budget estimé
+Choose a budget range. | Kies een budget. | Choisissez un budget.
+Project description | Beschrijving van het project | Description du projet
+Describe your project in a sentence or two. | Beschrijf je project in een paar zinnen. | Décrivez votre projet en une ou deux phrases.
+Preferred timeline (optional) | Gewenste timing (optioneel) | Délai souhaité (facultatif)
+For example, within 6 weeks | Bijvoorbeeld binnen 6 weken | Par exemple, dans les 6 semaines
+Leave this field empty | Laat dit veld leeg | Laissez ce champ vide
+Continue in email | Verder in e-mail | Continuer par e-mail
+This opens your email app with the inquiry filled in. Nothing is sent or stored until you press send there. | Dit opent je mailprogramma met de ingevulde aanvraag. Er wordt niets verstuurd of bewaard tot je daar op verzenden klikt. | Votre messagerie s'ouvre avec la demande déjà remplie. Rien n'est envoyé ni conservé avant que vous cliquiez sur envoyer.
+Or email directly | Of mail rechtstreeks | Ou écrivez-nous directement
+Clients in Belgium, across Europe and internationally are welcome. | Klanten uit België, heel Europa en daarbuiten zijn welkom. | Les clients de Belgique, de toute l'Europe et d'ailleurs sont les bienvenus.
+
+# From here on: texts of data.js and the scripts
+[scripts]
+Independent Digital & Creative Studio | Onafhankelijke digitale & creatieve studio | Studio numérique & créatif indépendant
+All prices are starting estimates. Final pricing depends on project complexity, scope and agreed deliverables. Third-party services, hosting, domain registration and paid licenses are billed separately unless stated otherwise. | Alle prijzen zijn vanafprijzen. De definitieve prijs hangt af van de complexiteit, de omvang en wat we afspreken op te leveren. Diensten van derden, hosting, domeinregistratie en betaalde licenties worden apart aangerekend, tenzij anders vermeld. | Tous les prix sont des estimations de départ. Le prix final dépend de la complexité, de l'ampleur du projet et des livrables convenus. Les services de tiers, l'hébergement, le nom de domaine et les licences payantes sont facturés à part, sauf mention contraire.
+Landing Page | Landingspagina | Page unique
+One focused page for a launch, an offer or a campaign. | Eén gerichte pagina voor een lancering, een aanbod of een campagne. | Une page ciblée pour un lancement, une offre ou une campagne.
+One custom-designed landing page | Eén landingspagina met eigen ontwerp | Une page au design sur mesure
+Responsive desktop and mobile layouts | Indeling voor computer en telefoon | Mise en page pour ordinateur et téléphone
+Contact or inquiry section | Contact- of aanvraaggedeelte | Partie contact ou demande
+Basic on-page SEO | Basis-SEO op de pagina | SEO de base sur la page
+Business Website | Bedrijfswebsite | Site d'entreprise
+A complete website that presents your business clearly. | Een volledige website die je bedrijf duidelijk voorstelt. | Un site complet qui présente clairement votre entreprise.
+Up to 5 pages | Tot 5 pagina's | Jusqu'à 5 pages
+Responsive implementation | Werkt op elk scherm | Adapté à tous les écrans
+Contact form | Contactformulier | Formulaire de contact
+Basic SEO structure | Basisstructuur voor SEO | Structure SEO de base
+Custom Website | Website op maat | Site sur mesure
+A larger site with custom sections and room to expand. | Een grotere site met onderdelen op maat en ruimte om te groeien. | Un site plus grand, avec des parties sur mesure et la possibilité d'évoluer.
+Up to 10 pages | Tot 10 pagina's | Jusqu'à 10 pages
+More advanced visual layouts | Meer uitgewerkte ontwerpen | Mises en page plus élaborées
+Custom sections and interactions | Onderdelen en interacties op maat | Parties et interactions sur mesure
+Content structure suitable for future expansion | Structuur die later kan uitbreiden | Structure prête pour de futurs ajouts
+Basic SEO foundations | Basis voor SEO | Bases du SEO
+Complex integrations, e-commerce functionality and additional requirements are quoted separately. | Voor complexe koppelingen, webshopfuncties en extra wensen maken we een aparte offerte. | Les intégrations complexes, l'e-commerce et les demandes supplémentaires font l'objet d'un devis séparé.
+Short-form Video | Korte video | Vidéo courte
+One clip for social channels or ads. | Eén clip voor sociale media of advertenties. | Un clip pour les réseaux sociaux ou la publicité.
+One video up to 60 seconds | Eén video tot 60 seconden | Une vidéo de 60 secondes maximum
+Professional editing | Professionele montage | Montage professionnel
+Basic colour correction | Basis kleurcorrectie | Correction des couleurs de base
+Simple subtitles or captions | Eenvoudige ondertitels | Sous-titres simples
+One revision round | Eén correctieronde | Une série de révisions
+YouTube Video | YouTube-video | Vidéo YouTube
+A longer edit, cut for pace and clarity. | Een langere montage met tempo en duidelijkheid. | Un montage plus long, rythmé et clair.
+One edited video up to 10 minutes | Eén gemonteerde video tot 10 minuten | Une vidéo montée de 10 minutes maximum
+Social Media Pack | Social Media Pack | Pack réseaux sociaux
+A consistent set of short videos for your channels. | Een reeks korte video's in één stijl voor je kanalen. | Une série cohérente de vidéos courtes pour vos réseaux.
+Four short-form videos | Vier korte video's | Quatre vidéos courtes
+Consistent visual style | Eén visuele stijl | Style visuel cohérent
+Social media-ready exports | Bestanden klaar voor sociale media | Fichiers prêts pour les réseaux sociaux
+Basic captions | Eenvoudige ondertitels | Sous-titres simples
+One revision round per video | Eén correctieronde per video | Une série de révisions par vidéo
+Promotional Video | Promovideo | Vidéo promo
+A more advanced edit for a product or brand. | Een uitgebreidere montage voor een product of merk. | Un montage plus élaboré pour un produit ou une marque.
+One promotional video up to 60 seconds | Eén promovideo tot 60 seconden | Une vidéo promotionnelle de 60 secondes maximum
+More advanced editing | Uitgebreidere montage | Montage plus élaboré
+Motion text where appropriate | Bewegende tekst waar dat past | Texte animé si nécessaire
+Sound design | Sounddesign | Design sonore
+All video packages assume the client supplies the original footage and required materials unless otherwise agreed. | Bij alle videopakketten levert de klant het originele beeldmateriaal en de nodige bestanden, tenzij anders afgesproken. | Pour toutes les formules vidéo, le client fournit les images d'origine et les éléments nécessaires, sauf accord contraire.
+Custom Digital Projects | Digitale projecten op maat | Projets numériques sur mesure
+Every business has different requirements. Let's discuss your idea and explore the right digital solution. | Elk bedrijf heeft andere noden. We bespreken je idee en zoeken de juiste digitale oplossing. | Chaque entreprise a ses propres besoins. Parlons de votre idée et cherchons la bonne solution numérique.
+Workflow improvements | Vlottere werkprocessen | Amélioration des processus
+Digital integrations | Digitale koppelingen | Intégrations numériques
+Business process automation | Automatisering van bedrijfsprocessen | Automatisation des processus
+Tailored digital tools | Digitale tools op maat | Outils numériques sur mesure
+Discuss Your Project | Bespreek je project | Parler de votre projet
+€45 / hour | €45 / uur | 45 € / heure
+Additional website page | Extra webpagina | Page web supplémentaire
+Additional video revision | Extra correctieronde voor video | Série de révisions vidéo supplémentaire
+Additional video export format | Extra exportformaat voor video | Format d'export vidéo supplémentaire
+Discovery | Kennismaking | Découverte
+Understanding the client's goals, needs and requirements. | We leren je doelen, noden en wensen kennen. | Comprendre vos objectifs, vos besoins et vos attentes.
+Strategy | Strategie | Stratégie
+Planning the right approach, scope and deliverables. | We plannen de aanpak, de omvang en wat we opleveren. | Définir l'approche, l'ampleur et les livrables.
+Creation | Uitwerking | Création
+Designing, developing and refining the project. | We ontwerpen, bouwen en verfijnen het project. | Concevoir, développer et affiner le projet.
+Delivery | Oplevering | Livraison
+Testing, final adjustments and project handover. | We testen, passen de laatste dingen aan en leveren op. | Tests, derniers ajustements et remise du projet.
+ABLKOV LAB website | Website ABLKOV LAB | Site ABLKOV LAB
+Studio project | Eigen project | Projet du studio
+The studio's own site: one variable typeface, three colours and an emblem that sets every angle. | De site van de studio zelf: één variabel lettertype, drie kleuren en een embleem dat elke hoek bepaalt. | Le site du studio : une seule police variable, trois couleurs et un emblème qui définit chaque angle.
+The whole home page of the ABLKOV LAB website | De volledige startpagina van de website van ABLKOV LAB | Toute la page d'accueil du site ABLKOV LAB
+Constructed city | Geconstrueerde stad | Ville construite
+Concept project | Conceptproject | Projet conceptuel
+A poster study built from the studio's own shapes: disc, beam, steps and towers. | Een affichestudie met de vormen van de studio: schijf, balk, trappen en torens. | Une étude d'affiche avec les formes du studio : disque, poutre, marches et tours.
+Red poster with towers, a striped disc and stairs | Rode affiche met torens, een gestreepte schijf en trappen | Affiche rouge avec des tours, un disque rayé et des escaliers
+The same city on a dark ground | Dezelfde stad op een donkere achtergrond | La même ville sur fond sombre
+Your project | Jouw project | Votre projet
+Start here | Begin hier | Commencez ici
+Other | Iets anders | Autre
+Under €500 | Minder dan €500 | Moins de 500 €
+€5,000+ | Meer dan €5.000 | Plus de 5 000 €
+Size | Grootte | Taille
+How many pages do you need? | Hoeveel pagina's heb je nodig? | De combien de pages avez-vous besoin ?
+One page | Eén pagina | Une page
+A launch, an offer or a campaign. | Een lancering, een aanbod of een campagne. | Un lancement, une offre ou une campagne.
+Home, services, about, work, contact. | Home, diensten, over ons, werk, contact. | Accueil, services, à propos, projets, contact.
+6 to 10 pages | 6 tot 10 pagina's | De 6 à 10 pages
+More services, more to explain. | Meer diensten, meer uitleg. | Plus de services, plus à expliquer.
+More than 10 pages | Meer dan 10 pagina's | Plus de 10 pages
+We price this one with you. | De prijs bepalen we samen. | Nous fixons le prix avec vous.
+Do you have a website now? | Heb je nu een website? | Avez-vous déjà un site ?
+No, this is the first | Nee, dit is de eerste | Non, c'est le premier
+new website | nieuwe website | nouveau site
+Yes, it needs a redesign | Ja, die is aan vernieuwing toe | Oui, il faut le refaire
+redesign of the current website | vernieuwing van de huidige website | refonte du site actuel
+Style | Stijl | Style
+How should it look and move? | Hoe moet de site eruitzien en bewegen? | Quel aspect et quel mouvement ?
+Calm | Rustig | Sobre
+calm style | rustige stijl | style sobre
+A clear custom layout with little motion. | Een helder eigen ontwerp met weinig beweging. | Un design clair sur mesure, avec peu de mouvement.
+Bold | Gedurfd | Audacieux
+bold style | gedurfde stijl | style audacieux
+Advanced layouts, custom sections and scroll animation. | Uitgewerkte ontwerpen, onderdelen op maat en animatie bij het scrollen. | Mises en page élaborées, parties sur mesure et animations au défilement.
+Features | Functies | Fonctions
+What should it do? | Wat moet de site kunnen? | Que doit faire le site ?
+A contact section and basic SEO are already included. Pick any number, or none. | Een contactgedeelte en basis-SEO zijn al inbegrepen. Kies zoveel je wilt, of niets. | Une partie contact et un SEO de base sont déjà compris. Choisissez-en autant que vous voulez, ou aucune.
+Quote request form | Offerteformulier | Demande de devis
+Guided questions instead of a blank message. | Gerichte vragen in plaats van een leeg bericht. | Des questions guidées au lieu d'un message vide.
+Bookings | Reserveringen | Réservations
+Connected to a booking service you use. | Gekoppeld aan de reservatiedienst die je gebruikt. | Reliées au service de réservation que vous utilisez.
+Gallery or projects | Galerij of projecten | Galerie ou projets
+Your work with pictures and details. | Je werk met foto's en uitleg. | Votre travail en images, avec des détails.
+Events calendar | Evenementenkalender | Agenda d'événements
+Dates that visitors can browse. | Data die bezoekers kunnen bekijken. | Des dates que les visiteurs peuvent parcourir.
+News or blog | Nieuws of blog | Actualités ou blog
+Articles with their own pages. | Artikels met een eigen pagina. | Des articles avec leur propre page.
+Local search setup | Lokaal vindbaar | Référencement local
+Help people nearby find you on Google. | Help mensen in de buurt je te vinden op Google. | Aidez les gens du coin à vous trouver sur Google.
+Online shop or payments | Webshop of betalingen | Boutique en ligne ou paiements
+Link to other software | Koppeling met andere software | Lien avec d'autres logiciels
+Accounting, CRM, stock. | Boekhouding, CRM, voorraad. | Comptabilité, CRM, stock.
+Content | Inhoud | Contenu
+How many languages? | Hoeveel talen? | Combien de langues ?
+You supply the text in each language. | Jij levert de tekst in elke taal. | Vous fournissez le texte dans chaque langue.
+One | Eén | Une
+Two | Twee | Deux
+Three | Drie | Trois
+one language | één taal | une langue
+two languages | twee talen | deux langues
+three languages | drie talen | trois langues
+Who updates the site later? | Wie past de site later aan? | Qui mettra le site à jour ?
+The studio | De studio | Le studio
+the studio updates the site | de studio past de site aan | le studio met le site à jour
+You send us the changes. | Jij stuurt ons de wijzigingen. | Vous nous envoyez les modifications.
+We do, small changes | Wij, kleine wijzigingen | Nous, petites modifications
+client makes small changes | kleine wijzigingen doe je zelf | petites modifications par vous-même
+Text, photos, opening hours. | Tekst, foto's, openingsuren. | Textes, photos, heures d'ouverture.
+We do, whole pages | Wij, volledige pagina's | Nous, des pages entières
+client edits whole pages | volledige pagina's maak je zelf | pages entières par vous-même
+New pages and articles. | Nieuwe pagina's en artikels. | Nouvelles pages et articles.
+from | vanaf | à partir de
+Price | Prijs | Prix
+Included | Inbegrepen | Compris
+Quoted separately | Aparte offerte | Devis séparé
+Quoted separately. | Aparte offerte. | Devis séparé.
+Back | Terug | Retour
+Continue | Verder | Continuer
+See the price | Bekijk de prijs | Voir le prix
+Choose one option to continue. | Kies een optie om verder te gaan. | Choisissez une option pour continuer.
+Your website starts from | Je website kost vanaf | Votre site à partir de
+This one needs a quote | Hiervoor maken we een offerte | Il faut un devis pour ce projet
+This is an estimate. You get a final quote once the scope is agreed. | Dit is een schatting. Je krijgt een definitieve offerte zodra we de omvang hebben afgesproken. | Ceci est une estimation. Vous recevez un devis définitif une fois le contenu du projet convenu.
+Send us your choices and we will work out the price with you. | Stuur ons je keuzes, dan bepalen we samen de prijs. | Envoyez-nous vos choix et nous calculerons le prix avec vous.
+Not in this sum, quoted separately: | Niet in dit bedrag, aparte offerte: | Non compris dans ce montant, devis séparé :
+Continue to the form | Naar het formulier | Vers le formulaire
+Start over | Opnieuw beginnen | Recommencer
+Select an option | Kies een optie | Choisissez une option
+Send inquiry | Aanvraag versturen | Envoyer la demande
+Sending | Versturen | Envoi en cours
+Delivered by Un-static, which keeps the inquiry on servers in Germany for 30 days. | Bezorgd door Un-static, dat de aanvraag 30 dagen bewaart op servers in Duitsland. | Transmis par Un-static, qui conserve la demande 30 jours sur des serveurs en Allemagne.
+Your estimate: | Je schatting: | Votre estimation :
+to be quoted | prijs op aanvraag | prix sur devis
+Selected package: | Gekozen pakket: | Formule choisie :
+Enter a full email address, like name@company.com. | Vul een volledig e-mailadres in, zoals naam@bedrijf.be. | Indiquez une adresse e-mail complète, comme nom@entreprise.be.
+Copied | Gekopieerd | Copié
+Copy failed | Kopiëren mislukt | Échec de la copie
+Copy inquiry | Aanvraag kopiëren | Copier la demande
+Not sent yet. | Nog niet verstuurd. | Pas encore envoyé.
+Your email app should open with this inquiry filled in. Press send there to deliver it. | Je mailprogramma opent met deze aanvraag. Klik daar op verzenden. | Votre messagerie devrait s'ouvrir avec cette demande. Cliquez sur envoyer pour la transmettre.
+Nothing opened? Copy the inquiry and email it to | Gaat er niets open? Kopieer de aanvraag en mail ze naar | Rien ne s'ouvre ? Copiez la demande et envoyez-la à
+Sent. | Verstuurd. | Envoyé.
+Your inquiry is on its way. The reply will come to | Je aanvraag is onderweg. Het antwoord komt naar | Votre demande est en route. La réponse arrivera à
+We could not confirm that this was sent. | We konden niet bevestigen dat dit verstuurd is. | Nous n'avons pas pu confirmer l'envoi.
+What you wrote is still in the form. Try again, or email it to | Wat je schreef staat nog in het formulier. Probeer opnieuw of mail het naar | Votre texte est toujours dans le formulaire. Réessayez ou envoyez-le à
+Open in email | Openen in e-mail | Ouvrir dans la messagerie

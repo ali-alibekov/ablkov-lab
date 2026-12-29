@@ -37,11 +37,11 @@
     if (row.tagName !== "BUTTON") return;
     row.addEventListener("click", function () {
       var p = PROJECTS[i];
-      one("h3", viewer).textContent = p.title;
-      one("p", viewer).textContent = p.type + ". " + p.text;
+      one("h3", viewer).textContent = t(p.title);
+      one("p", viewer).textContent = t(p.type) + ". " + t(p.text);
       one(".viewer-pages", viewer).replaceChildren.apply(one(".viewer-pages", viewer), p.pages.map(function (s) {
         var img = new Image(s[1], s[2]);
-        img.src = s[0]; img.alt = s[3];
+        img.src = asset(s[0]); img.alt = t(s[3]);
         return img;
       }));
       viewer.showModal();
@@ -252,7 +252,7 @@
        letters turn into tiles, hold and go back, then one wave crosses all of it.
        It waits while the pointer is on it, off screen, in a hidden tab or on Pause. */
     if (!pause) return;
-    var GROUPS = [[10, 14], [22, 25], [2, 6], [18, 21], [7, 9], [24, 28]], turn = 0, visible = true;
+    var GROUPS = window.LANG ? LANG.groups : [[10, 14], [22, 25], [2, 6], [18, 21], [7, 9], [24, 28]], turn = 0, visible = true;
     new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }).observe(el);
     function play() {
       if (paused || !visible || document.hidden || last > -1) return setTimeout(play, 600);

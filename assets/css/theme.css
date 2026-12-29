@@ -253,3 +253,30 @@ h3{ letter-spacing:-.01em; }
   .calc .btns .btn{ flex:1 1 auto; }
 }
 .calc-link{ justify-self:start; }
+
+/* Language switch: in the header, on phone and tablet inside the menu */
+.langs{ display:flex; }
+.langs a{ display:flex; align-items:center; padding:0 .5rem; font-weight:700; font-size:.95rem; color:var(--soft); }
+.langs a:hover{ color:var(--ivory); }
+.langs a[aria-current]{ color:var(--ivory); text-decoration:underline; text-decoration-color:var(--crimson); text-decoration-thickness:4px; text-underline-offset:.35em; }
+.langs a:focus-visible{ outline-offset:-4px; }
+.nav > .langs{ margin-left:clamp(.3rem, 1vw, 1rem); }
+.nav > .langs + .nav-cta{ margin-left:calc(var(--nav-h) + .5rem); }
+@media (max-width:1000px){ .nav > .langs{ display:none; } }
+.mobile-menu .langs a{ flex:1; justify-content:center; padding:1.2rem 0; border-bottom:0; font-size:1.3rem; }
+
+/* Capitals with accents need air above them */
+:lang(fr) :is(h1,h2,h3){ line-height:1.02; }
+:lang(fr) .block{ line-height:.98; }
+:lang(fr) .k-line{ clip-path:inset(-.25em -.2em -.04em -.2em); }
+
+/* Longer words in Dutch and French */
+.nav-links a,.langs a{ white-space:nowrap; }
+@media (min-width:1001px) and (max-width:1200px){
+  .nav-links a{ padding-inline:.55rem; font-size:.9rem; }
+  .langs a{ padding-inline:.3rem; font-size:.9rem; }
+  .nav-cta{ font-size:.85rem; }
+}
+:lang(nl) .stairs .step h3{ font-stretch:76%; }
+:lang(nl) .about .big,:lang(nl) h2{ overflow-wrap:break-word; }
+@media (max-width:360px){ :lang(nl) :is(h2,.panel h3){ font-size:2.05rem; } :lang(fr) .extras li{ font-size:1.15rem; } }

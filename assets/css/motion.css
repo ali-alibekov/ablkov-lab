@@ -219,3 +219,8 @@ path.g,circle.g{ fill:var(--graphite); } path.c,circle.c{ fill:var(--crimson); }
 
   .ticks li::before{ top:.5em; width:.45rem; height:.45rem; clip-path:none; }
 }
+
+@media (max-width:1000px){
+  :lang(nl) .work-row::after{ content:"Bekijk project"; } :lang(nl) a.work-row::after{ content:"Start een project"; }
+  :lang(fr) .work-row::after{ content:"Voir le projet"; } :lang(fr) a.work-row::after{ content:"Démarrer un projet"; }
+}

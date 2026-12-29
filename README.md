@@ -2,7 +2,7 @@
 
 <p align="center">
   Website of an independent digital and creative studio.<br>
-  Five pages, plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
+  Five pages in English, Dutch and French. Plain HTML, CSS and JavaScript, no framework, no dependencies.
 </p>
 
 <p align="center"><a href="https://ali-alibekov.github.io/ablkov-lab/"><b>Open the live site</b></a></p>
@@ -36,6 +36,7 @@ ABLKOV LAB is my studio for web development, video production and digital soluti
 ## How it is built
 
 - **Content is separate from layout.** Prices, packages and projects live in [`assets/js/data.js`](assets/js/data.js). One edit updates every page.
+- **Three languages, one source.** `nl/` and `fr/` are written by [`tools/build_languages.py`](tools/build_languages.py) from the English pages and [`tools/texts.txt`](tools/texts.txt). It stops when a translation is missing.
 - **Motion respects the visitor.** With `prefers-reduced-motion` the movement is switched off and headings only fade in. A button on the first screen pauses everything that moves by itself; the machine below it moves only with the scroll.
 - **Works with a keyboard.** Skip link, visible focus and native `dialog` and `details` elements.
 - **Font included.** Archivo is served from the site itself, with no requests to other servers.
