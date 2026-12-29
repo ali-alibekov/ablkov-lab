@@ -29,23 +29,32 @@
   /* A page being built: scroll position drives the drawing. */
   var build = document.querySelector("[data-build]");
   if (!build || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  build.classList.add("is-live");
   var stage = build.querySelector(".build-stage");
   var steps = Array.prototype.slice.call(build.querySelectorAll("li")), queued = false;
+  /* Phones pin the drawing and one step of text together. Held sideways there is no room for both: all is shown at once. */
+  var narrow = matchMedia("(max-width:760px)"), low = matchMedia("(max-width:760px) and (max-height:479px)");
   var parts = Array.prototype.map.call(build.querySelectorAll("[data-t]"), function (el) {
     var t = el.dataset.t.split(",");
     return { el: el, from: +t[0], span: t[1] - t[0], last: -1 };
   });
+  function progress() {
+    if (narrow.matches) {
+      var copy = steps[0].parentNode, box = build.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top);
+      var pinned = stage.offsetHeight + copy.offsetHeight, track = parseFloat(getComputedStyle(build, "::after").height) - pinned;
+      return 0.4 + 2.5 * (1 - (box.bottom - top - pinned) / track);
+    }
+    /* Wider screens: the lit step is the one at this line. */
+    var line = innerHeight * 0.62;
+    return steps.reduce(function (sum, li) {
+      var r = li.getBoundingClientRect();
+      return sum + Math.max(0, Math.min(1, (line - r.top) / r.height));
+    }, 0);
+  }
   function draw() {
     queued = false;
-    /* The lit step is the one at this line: on phones, the middle of the room left under the drawing. */
-    var line = innerWidth > 760 ? innerHeight * 0.62 : (parseFloat(getComputedStyle(stage).top) + stage.offsetHeight + innerHeight) / 2, at = 0;
-    steps.forEach(function (li) {
-      var r = li.getBoundingClientRect();
-      at += Math.max(0, Math.min(1, (line - r.top) / r.height));
-    });
+    build.classList.toggle("is-live", !low.matches);
     /* The frame never arrives empty: the page blocks are already there. */
-    at = Math.max(0.3, at);
+    var at = low.matches ? 3 : Math.max(0.3, progress());
     parts.forEach(function (p) {
       var t = Math.max(0, Math.min(1, (at - p.from) / p.span));
       if (t !== p.last) p.el.style.setProperty("--t", p.last = t);
