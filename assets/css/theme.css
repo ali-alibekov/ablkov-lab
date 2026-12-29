@@ -328,3 +328,9 @@ h3{ letter-spacing:-.01em; }
 /* Footer: the email address fills the right half, the logo steps back a little. */
 .site-footer .logo-lg{ width:min(100%, 380px); }
 .foot-contact{ display:grid; gap:.5rem; justify-items:start; }
+
+/* Large phones: the service pictures grow with the screen, so nothing is cut off below. */
+@media (max-width:760px){ .panel svg{ height:max(170px, 45.4vw); } }
+/* Small phones: the word and its triangle stay on one line. */
+.nav-toggle{ white-space:nowrap; }
+@media (max-width:389px){ .nav .nav-toggle{ padding:0 .55rem; font-size:.8rem; } .nav-toggle::after{ margin-left:.4em; } .langs summary{ padding:0 .55rem; gap:.35rem; } .langs summary svg{ width:20px; height:20px; } }
