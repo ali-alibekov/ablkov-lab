@@ -131,6 +131,9 @@ Or email directly | Of mail rechtstreeks | Ou écrivez-nous directement
 Clients in Belgium, across Europe and internationally are welcome. | Klanten uit België, heel Europa en daarbuiten zijn welkom. | Les clients de Belgique, de toute l'Europe et d'ailleurs sont les bienvenus.
 
 # From here on: texts of data.js and the scripts
+Tell us what you have in mind. We’ll help you work out the next steps. | Vertel ons wat je in gedachten hebt. We helpen je de volgende stappen te bepalen. | Parlez-nous de votre idée. Nous vous aiderons à définir les prochaines étapes.
+Ghent, Belgium | Gent, België | Gand, Belgique
+
 [scripts]
 Independent Digital & Creative Studio | Onafhankelijke digitale & creatieve studio | Studio numérique & créatif indépendant
 Automation & Integrations | Automatisering & koppelingen | Automatisation & intégrations

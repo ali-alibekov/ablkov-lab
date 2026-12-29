@@ -320,3 +320,11 @@ h3{ letter-spacing:-.01em; }
 :lang(nl) .about .big,:lang(nl) h2{ overflow-wrap:break-word; }
 @media (max-width:360px){ :lang(nl) :is(h2,.panel h3){ font-size:2.05rem; } :lang(nl) .work-title{ font-size:1.6rem; } :lang(nl) .costs a{ gap:.8rem; font-size:1.4rem; } :lang(fr) .extras li{ font-size:1.15rem; } }
 @media (max-width:360px){ :lang(nl) .panel h3,:lang(fr) .panel h3{ font-size:1.8rem; } :lang(fr) .head h2{ font-size:2.05rem; } }
+
+/* Form: the two lists take a full row until half a row can hold the longest service name. */
+@media (max-width:1180px){ .form-grid .fld:has(select){ grid-column:1/-1; } }
+@media (max-width:360px){ select{ padding-left:.75rem; padding-right:2.1rem; background-position:right .75rem center; } }
+
+/* Footer: the email address fills the right half, the logo steps back a little. */
+.site-footer .logo-lg{ width:min(100%, 380px); }
+.foot-contact{ display:grid; gap:.5rem; justify-items:start; }
