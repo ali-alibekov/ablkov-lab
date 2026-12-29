@@ -13,10 +13,10 @@
 <meta name="theme-color" content="#202124">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=1227c">
-<link rel="stylesheet" href="assets/css/effects.css?v=1227c">
-<link rel="stylesheet" href="assets/css/theme.css?v=1227c">
-<link rel="stylesheet" href="assets/css/motion.css?v=1227c">
+<link rel="stylesheet" href="assets/css/style.css?v=1229a">
+<link rel="stylesheet" href="assets/css/effects.css?v=1229a">
+<link rel="stylesheet" href="assets/css/theme.css?v=1229a">
+<link rel="stylesheet" href="assets/css/motion.css?v=1229a">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("motion")</script>
 </head>
 <body>
@@ -53,6 +53,7 @@
       <div>
         <h1 data-reveal style="--w:125%;--s:18">Pricing</h1>
         <p class="lede">Every package has a starting price. You get a final quote once the scope is agreed.</p>
+        <a class="btn btn-primary calc-link" href="#calculator" hidden>Work out your price</a>
       </div>
       <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path class="cr" d="M0 240H140V360H0ZM140 240L380 0H470L140 330Z"/>
@@ -65,6 +66,11 @@
       <div class="head"><h2>Web Development</h2></div>
       <div class="cards" data-render="web-cards"></div>
       <p class="note" data-render="web-note"></p>
+    </section>
+
+    <section class="field pad" id="calculator" hidden>
+      <div class="head"><h2>Work out your website price</h2><p class="lede">Answer a few questions and see what your website would cost. No contact details needed.</p></div>
+      <div class="calc" data-calc></div>
     </section>
 
     <section class="field pad" id="video-packages">
@@ -122,9 +128,10 @@
   </footer>
 
 </div>
-<script src="assets/js/data.js?v=1227c"></script>
-<script src="assets/js/main.js?v=1227c"></script>
-<script src="assets/js/effects.js?v=1227c"></script>
-<script src="assets/js/motion.js?v=1227c"></script>
+<script src="assets/js/data.js?v=1229a"></script>
+<script src="assets/js/main.js?v=1229a"></script>
+<script src="assets/js/calc.js?v=1229a"></script>
+<script src="assets/js/effects.js?v=1229a"></script>
+<script src="assets/js/motion.js?v=1229a"></script>
 </body>
 </html>

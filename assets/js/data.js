@@ -25,7 +25,7 @@ var WEB_PACKAGES = [
   {
     id: "landing-page",
     name: "Landing Page",
-    price: "€490",
+    price: "€2,000",
     desc: "One focused page for a launch, an offer or a campaign.",
     features: [
       "One custom-designed landing page",
@@ -39,7 +39,7 @@ var WEB_PACKAGES = [
   {
     id: "business-website",
     name: "Business Website",
-    price: "€990",
+    price: "€3,600",
     desc: "A complete website that presents your business clearly.",
     features: [
       "Up to 5 pages",
@@ -53,7 +53,7 @@ var WEB_PACKAGES = [
   {
     id: "custom-website",
     name: "Custom Website",
-    price: "€1,490",
+    price: "€6,500",
     desc: "A larger site with custom sections and room to expand.",
     features: [
       "Up to 10 pages",
@@ -156,6 +156,72 @@ var EXTRAS = [
 ];
 
 /* -------------------------------------------------------------------- */
+/* Price calculator on the pricing page (assets/js/calc.js)              */
+/* price: euros added to the total. A list of three gives the price for  */
+/* one page, up to 5 pages and 6 to 10 pages.                            */
+/* quote: true means "priced separately", nothing is added to the total. */
+/* say: the wording in the message to the studio, when name is not enough. */
+/* The page sizes repeat the starting prices in WEB_PACKAGES, and        */
+/* "ten" + "bold" equals Custom Website: change them together.           */
+/* -------------------------------------------------------------------- */
+var CALC = [
+  {
+    title: "Size",
+    groups: [
+      { id: "size", label: "How many pages do you need?", options: [
+        { id: "one", name: "One page", text: "A launch, an offer or a campaign.", price: 2000 },
+        { id: "five", name: "Up to 5 pages", text: "Home, services, about, work, contact.", price: 3600 },
+        { id: "ten", name: "6 to 10 pages", text: "More services, more to explain.", price: 5000 },
+        { id: "more", name: "More than 10 pages", text: "We price this one with you.", quote: true }
+      ] },
+      { id: "start", label: "Do you have a website now?", options: [
+        { id: "new", say: "new website", name: "No, this is the first", price: 0 },
+        { id: "redesign", say: "redesign of the current website", name: "Yes, it needs a redesign", price: 400 }
+      ] }
+    ]
+  },
+  {
+    title: "Style",
+    groups: [
+      { id: "look", label: "How should it look and move?", options: [
+        { id: "calm", say: "calm style", name: "Calm", text: "A clear custom layout with little motion.", price: 0 },
+        { id: "bold", say: "bold style", name: "Bold", text: "Advanced layouts, custom sections and scroll animation.", price: [1000, 1200, 1500] }
+      ] }
+    ]
+  },
+  {
+    title: "Features",
+    groups: [
+      { id: "extra", many: true, label: "What should it do?", hint: "A contact section and basic SEO are already included. Pick any number, or none.", options: [
+        { id: "request", name: "Quote request form", text: "Guided questions instead of a blank message.", price: 500 },
+        { id: "booking", name: "Bookings", text: "Connected to a booking service you use.", price: 300 },
+        { id: "gallery", name: "Gallery or projects", text: "Your work with pictures and details.", price: 500 },
+        { id: "events", name: "Events calendar", text: "Dates that visitors can browse.", price: 600 },
+        { id: "blog", name: "News or blog", text: "Articles with their own pages.", price: 1400 },
+        { id: "local", name: "Local search setup", text: "Help people nearby find you on Google.", price: 700 },
+        { id: "shop", name: "Online shop or payments", quote: true },
+        { id: "connect", name: "Link to other software", text: "Accounting, CRM, stock.", quote: true }
+      ] }
+    ]
+  },
+  {
+    title: "Content",
+    groups: [
+      { id: "langs", label: "How many languages?", hint: "You supply the text in each language.", options: [
+        { id: "lang1", say: "one language", name: "One", price: 0 },
+        { id: "lang2", say: "two languages", name: "Two", price: 600 },
+        { id: "lang3", say: "three languages", name: "Three", price: 900 }
+      ] },
+      { id: "edit", label: "Who updates the site later?", options: [
+        { id: "studio", say: "the studio updates the site", name: "The studio", text: "You send us the changes.", price: 0 },
+        { id: "small", say: "client makes small changes", name: "We do, small changes", text: "Text, photos, opening hours.", price: 600 },
+        { id: "pages", say: "client edits whole pages", name: "We do, whole pages", text: "New pages and articles.", price: 1600 }
+      ] }
+    ]
+  }
+];
+
+/* -------------------------------------------------------------------- */
 /* Process                                                                */
 /* -------------------------------------------------------------------- */
 var PROCESS = [
@@ -175,9 +241,9 @@ var PROJECTS = [
   {
     title: "ABLKOV LAB website",
     type: "Studio project",
-    image: "assets/img/work/home.webp?v=1227c",
+    image: "assets/img/work/home.webp?v=1229a",
     text: "The studio's own site: one variable typeface, three colours and an emblem that sets every angle.",
-    pages: [["assets/img/work/home-full.webp?v=1227c", 1440, 6296, "The whole home page of the ABLKOV LAB website"]]
+    pages: [["assets/img/work/home-full.webp?v=1229a", 1440, 6296, "The whole home page of the ABLKOV LAB website"]]
   },
   {
     title: "Constructed city",

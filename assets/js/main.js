@@ -128,9 +128,14 @@
 
     if (SERVICE_OPTIONS.indexOf(query.get("service")) > -1) form.elements.service.value = query.get("service");
     var pkg = WEB_PACKAGES.concat(VIDEO_PACKAGES).filter(function (p) { return p.id === query.get("package"); })[0];
+    var sum = !pkg && window.Estimate && query.get("estimate") ? Estimate.from(query.get("estimate").split(".")) : null;
+    if (sum) pkg = { name: "Calculator: " + sum.summary, price: sum.price };
+    /* An estimate for a large site has no price yet. */
+    function label(p) { return p.name + (p.price ? " (from " + p.price + ")" : " (price to be quoted)"); }
     if (pkg) {
       chosen.hidden = false;
-      chosen.textContent = "Selected package: " + pkg.name + ", starting from " + pkg.price;
+      chosen.textContent = sum ? "Your estimate: " + (sum.price ? "from " + sum.price : "to be quoted") + ". " + sum.summary + "."
+        : "Selected package: " + pkg.name + ", starting from " + pkg.price;
       /* A different service means the package no longer applies. */
       form.elements.service.addEventListener("change", function () { pkg = null; chosen.hidden = true; });
     }
@@ -159,7 +164,7 @@
       var v = function (n) { return form.elements[n].value.trim(); };
       var body = [
         "Name: " + v("name"), "Email: " + v("email"), "Service: " + v("service")
-      ].concat(pkg ? ["Package: " + pkg.name + " (from " + pkg.price + ")"] : [], [
+      ].concat(pkg ? ["Package: " + label(pkg)] : [], [
         "Estimated budget: " + v("budget"), "Preferred timeline: " + (v("timeline") || "Not specified"), "", "Project description:", v("description")
       ]).join("\r\n");
       var subject = "Project inquiry: " + v("service");
@@ -195,7 +200,7 @@
         method: "POST", signal: stop.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          name: v("name"), email: v("email"), service: v("service"), "package": pkg ? pkg.name + " (from " + pkg.price + ")" : "",
+          name: v("name"), email: v("email"), service: v("service"), "package": pkg ? label(pkg) : "",
           budget: v("budget"), timeline: v("timeline") || "Not specified", description: v("description"), website: v("website")
         })
       }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.success) throw new Error("refused"); }); }).then(function () {
