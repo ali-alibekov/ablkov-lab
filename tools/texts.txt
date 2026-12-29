@@ -46,7 +46,7 @@ Then the design | Dan het ontwerp | Puis le design
 Type, colour and imagery made for your business, built on the agreed structure. | Letters, kleur en beeld voor jouw bedrijf, gebouwd op de afgesproken structuur. | Typographie, couleurs et images pensées pour votre entreprise, sur la structure convenue.
 Then every screen | Dan elk scherm | Puis chaque écran
 The layout is rebuilt for phones, so it reads just as clearly in one hand. | De indeling wordt opnieuw opgebouwd voor de telefoon, zodat alles ook daar vlot leest. | La mise en page est refaite pour le téléphone, pour une lecture tout aussi claire.
-A poster of towers, beams and discs drawn as lines, then filled with colour, then shown on a phone as well | Een affiche met torens, balken en schijven: eerst in lijnen, dan in kleur, dan ook op een telefoon | Une affiche de tours, de poutres et de disques : d'abord en lignes, puis en couleurs, puis aussi sur un téléphone
+A web page in a browser window: drawn as lines, then filled with colour, then shown on a phone as well | Een webpagina in een browservenster: eerst in lijnen, dan in kleur, dan ook op een telefoon | Une page web dans une fenêtre de navigateur : d'abord en lignes, puis en couleurs, puis aussi sur un téléphone
 YOUR NEXT WEBSITE | JE NIEUWE WEBSITE | VOTRE FUTUR SITE WEB
 YOUR NEXT | JE NIEUWE | VOTRE FUTUR
 WEBSITE | WEBSITE | SITE WEB

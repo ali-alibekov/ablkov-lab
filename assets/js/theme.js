@@ -30,6 +30,7 @@
   var build = document.querySelector("[data-build]");
   if (!build || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   build.classList.add("is-live");
+  var stage = build.querySelector(".build-stage");
   var steps = Array.prototype.slice.call(build.querySelectorAll("li")), queued = false;
   var parts = Array.prototype.map.call(build.querySelectorAll("[data-t]"), function (el) {
     var t = el.dataset.t.split(",");
@@ -37,13 +38,14 @@
   });
   function draw() {
     queued = false;
-    var line = innerHeight * (innerWidth > 760 ? 0.75 : 0.85), at = 0;
+    /* The lit step is the one at this line: on phones, the middle of the room left under the drawing. */
+    var line = innerWidth > 760 ? innerHeight * 0.62 : (parseFloat(getComputedStyle(stage).top) + stage.offsetHeight + innerHeight) / 2, at = 0;
     steps.forEach(function (li) {
       var r = li.getBoundingClientRect();
       at += Math.max(0, Math.min(1, (line - r.top) / r.height));
     });
-    /* The frame never arrives empty: the first lines are already there. */
-    at = Math.max(0.55, at);
+    /* The frame never arrives empty: the page blocks are already there. */
+    at = Math.max(0.3, at);
     parts.forEach(function (p) {
       var t = Math.max(0, Math.min(1, (at - p.from) / p.span));
       if (t !== p.last) p.el.style.setProperty("--t", p.last = t);

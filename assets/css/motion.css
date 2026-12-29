@@ -124,7 +124,7 @@
 
 /* The scroll scene: a poster city on the dark ground ------------------------------ */
 .build .b-line path{ stroke:var(--ivory); } .build .b-edge{ stroke:var(--ivory); }
-.build .b-type{ fill:var(--graphite); font-size:72px; } .build .b-type.sm{ fill:var(--ivory); font-size:40px; }
+.build .b-type{ fill:var(--graphite); font-size:72px; } .build .b-type.sm{ font-size:40px; }
 .b-ell{ fill:none; stroke:var(--ivory); stroke-width:11; }
 .b-cut{ clip-path:inset(0 0 calc(100% - var(--t, 1) * 100%) 0); } .b-rise{ clip-path:inset(calc(100% - var(--t, 1) * 100%) 0 0 0); }
 .b-ell.b-cut{ clip-path:inset(-6px 0 calc(106% - var(--t, 1) * 112%) -6px); }
@@ -133,6 +133,13 @@
 .b-dial{ transform-origin:205px 600px; transform:rotate(calc((var(--t, 1) - 1) * 135deg)); opacity:calc(var(--t, 1) * 50); }
 .build.is-live .build-stage svg{ height:min(100%, calc(100svh - var(--nav-h) - 5rem)); }
 @media (max-width:760px){ .build.is-live .build-stage{ background:var(--graphite); } .build.is-live .build-stage svg{ height:auto; } }
+/* Step one is a wireframe: the headline is only outlined and keeps its place when the colour comes. */
+.b-ghost{ fill:none; stroke:var(--ivory); stroke-width:2; font-weight:900; font-size:72px; font-stretch:88%; letter-spacing:-.01em; }
+.b-bar{ fill:none; stroke:var(--ivory); stroke-width:2; } .phone .b-gap{ stroke:var(--graphite); stroke-width:18; }
+/* Shorter steps; the lit step is the one in the middle of the screen. */
+.build.is-live .build-copy{ padding-bottom:20vh; } .build.is-live li{ min-height:50vh; }
+.build.is-live li:first-child{ justify-content:flex-start; min-height:56vh; padding-top:clamp(2rem, 7vh, 4rem); }
+@media (max-width:760px){ .build.is-live li,.build.is-live li:first-child{ justify-content:center; min-height:36vh; padding-top:0; } .build.is-live .build-stage svg{ max-height:46svh; } }
 /* No ancestor in these: <use> copies the city onto the phone, outside .build's reach. */
 path.g,circle.g{ fill:var(--graphite); } path.c,circle.c{ fill:var(--crimson); } path.i,circle.i{ fill:var(--ivory); }
 
