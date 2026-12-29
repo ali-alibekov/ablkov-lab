@@ -1,13 +1,13 @@
 # English | Dutch | French. One text per line. Read by build_languages.py.
 # In French a space before ? ! : ; becomes a non-breaking one by itself.
 ABLKOV LAB &#124; Independent Digital &amp; Creative Studio | ABLKOV LAB &#124; Onafhankelijke digitale &amp; creatieve studio | ABLKOV LAB &#124; Studio numérique &amp; créatif indépendant
-Web development, video production and digital solutions for ambitious businesses in Belgium, Europe and beyond. | Websites, videomontage en digitale oplossingen voor ambitieuze bedrijven in België, Europa en daarbuiten. | Sites web, montage vidéo et solutions numériques pour les entreprises ambitieuses en Belgique, en Europe et ailleurs.
+Web development, video editing and automation for ambitious businesses in Belgium, Europe and beyond. | Websites, videomontage en automatisering voor ambitieuze bedrijven in België, Europa en daarbuiten. | Sites web, montage vidéo et automatisation pour les entreprises ambitieuses en Belgique, en Europe et ailleurs.
 Services &#124; ABLKOV LAB | Diensten &#124; ABLKOV LAB | Services &#124; ABLKOV LAB
 Pricing &#124; ABLKOV LAB | Prijzen &#124; ABLKOV LAB | Tarifs &#124; ABLKOV LAB
 About &#124; ABLKOV LAB | Over ons &#124; ABLKOV LAB | À propos &#124; ABLKOV LAB
 Contact &#124; ABLKOV LAB | Contact &#124; ABLKOV LAB | Contact &#124; ABLKOV LAB
-Web development, video production and custom digital projects from ABLKOV LAB, with clear packages and starting prices. | Websites, videomontage en digitale projecten op maat van ABLKOV LAB, met duidelijke pakketten en vanafprijzen. | Sites web, montage vidéo et projets numériques sur mesure par ABLKOV LAB, avec des formules claires et des prix de départ.
-Starting prices for ABLKOV LAB web development and video production packages, optional extras and custom quotes. | Vanafprijzen voor websites en videomontage van ABLKOV LAB, met extra opties en offertes op maat. | Prix de départ des sites web et du montage vidéo chez ABLKOV LAB, options et devis sur mesure.
+Web development, video editing, automation and integrations from ABLKOV LAB, with clear packages and starting prices. | Websites, videomontage, automatisering en koppelingen van ABLKOV LAB, met duidelijke pakketten en vanafprijzen. | Sites web, montage vidéo, automatisation et intégrations par ABLKOV LAB, avec des formules claires et des prix de départ.
+Starting prices for ABLKOV LAB web development and video editing packages, optional extras and custom quotes. | Vanafprijzen voor websites en videomontage van ABLKOV LAB, met extra opties en offertes op maat. | Prix de départ des sites web et du montage vidéo chez ABLKOV LAB, options et devis sur mesure.
 ABLKOV LAB is a small independent studio in Ghent, founded by Ali Alibekov. Websites, video editing and automation. | ABLKOV LAB is een kleine onafhankelijke studio in Gent, opgericht door Ali Alibekov. Websites, videomontage en automatisering. | ABLKOV LAB est un petit studio indépendant à Gand, fondé par Ali Alibekov. Sites web, montage vidéo et automatisation.
 Start a project with ABLKOV LAB: send a project inquiry or email the studio directly. | Start een project met ABLKOV LAB: stuur een aanvraag of mail de studio rechtstreeks. | Démarrez un projet avec ABLKOV LAB : envoyez une demande ou écrivez directement au studio.
 
@@ -34,11 +34,11 @@ For businesses in Belgium, across Europe and beyond. We also automate routine wo
 Explore services | Bekijk de diensten | Voir les services
 Pause animations | Animaties pauzeren | Mettre les animations en pause
 Web Development | Websites | Sites web
-Video Production | Videomontage | Montage vidéo
-Digital Solutions | Digitale oplossingen | Solutions numériques
+Video Editing | Videomontage | Montage vidéo
+Automation &amp; Integrations | Automatisering &amp; koppelingen | Automatisation &amp; intégrations
 Custom-designed, responsive websites, from a single landing page to a larger build with room to expand. | Websites met een eigen ontwerp, voor elk scherm: van één landingspagina tot een grotere site die kan meegroeien. | Des sites au design sur mesure, adaptés à tous les écrans : d'une simple page à un site plus grand, prêt à évoluer.
-Editing for short-form clips, social packs, YouTube videos and promotional films. | Montage van korte clips, pakketten voor sociale media, YouTube-video's en promofilms. | Montage de clips courts, de packs pour les réseaux sociaux, de vidéos YouTube et de films promotionnels.
-Custom projects around your workflow: integrations, process automation and tailored tools. | Projecten op maat van je manier van werken: koppelingen, automatisering en eigen tools. | Des projets adaptés à votre façon de travailler : intégrations, automatisation et outils sur mesure.
+You supply the footage. We edit it into short clips, YouTube videos or a promotional film. | Jij levert het beeldmateriaal. Wij monteren het tot korte clips, YouTube-video's of een promofilm. | Vous fournissez les images. Nous en faisons des clips courts, des vidéos YouTube ou un film promotionnel.
+We connect the tools you use. For example, an inquiry from your website goes straight into your CRM, with no copying by hand. | We koppelen de tools die je gebruikt. Zo komt een aanvraag van je website meteen in je CRM, zonder overtypen. | Nous relions vos outils. Par exemple, une demande envoyée depuis votre site arrive directement dans votre CRM, sans recopie.
 How a page comes together | Zo ontstaat een pagina | Comment naît une page
 Structure first | Eerst de structuur | D'abord la structure
 What visitors need to see, and in what order. Every section gets a place before anything gets a colour. | Wat bezoekers moeten zien, en in welke volgorde. Elk onderdeel krijgt een plaats voordat iets een kleur krijgt. | Ce que les visiteurs doivent voir, et dans quel ordre. Chaque partie trouve sa place avant de recevoir une couleur.
@@ -69,7 +69,7 @@ Project complexity, scope and the agreed deliverables. E-commerce and complex in
 Have a project in mind? | Heb je een project in gedachten? | Un projet en tête ?
 
 # Services
-Websites, video and custom digital projects. See what we do and which package fits. | Websites, video en digitale projecten op maat. Bekijk wat we doen en welk pakket past. | Sites web, vidéo et projets numériques sur mesure. Découvrez ce que nous faisons et la formule qui vous convient.
+Websites, video editing and automation. See what we do and which package fits. | Websites, videomontage en automatisering. Bekijk wat we doen en welk pakket past. | Sites web, montage vidéo et automatisation. Découvrez ce que nous faisons et la formule qui vous convient.
 Custom-designed, responsive websites with a clear structure and the SEO basics in place. | Websites met een eigen ontwerp, voor elk scherm, met een duidelijke structuur en de basis voor SEO. | Des sites au design sur mesure, adaptés à tous les écrans, avec une structure claire et les bases du SEO.
 What you get | Wat je krijgt | Ce que vous recevez
 The same base, whatever the size. | Dezelfde basis, hoe groot de site ook is. | La même base, quelle que soit la taille.
@@ -133,6 +133,7 @@ Clients in Belgium, across Europe and internationally are welcome. | Klanten uit
 # From here on: texts of data.js and the scripts
 [scripts]
 Independent Digital & Creative Studio | Onafhankelijke digitale & creatieve studio | Studio numérique & créatif indépendant
+Automation & Integrations | Automatisering & koppelingen | Automatisation & intégrations
 All prices are starting estimates. Final pricing depends on project complexity, scope and agreed deliverables. Third-party services, hosting, domain registration and paid licenses are billed separately unless stated otherwise. | Alle prijzen zijn vanafprijzen. De definitieve prijs hangt af van de complexiteit, de omvang en wat we afspreken op te leveren. Diensten van derden, hosting, domeinregistratie en betaalde licenties worden apart aangerekend, tenzij anders vermeld. | Tous les prix sont des estimations de départ. Le prix final dépend de la complexité, de l'ampleur du projet et des livrables convenus. Les services de tiers, l'hébergement, le nom de domaine et les licences payantes sont facturés à part, sauf mention contraire.
 Landing Page | Landingspagina | Page unique
 One focused page for a launch, an offer or a campaign. | Eén gerichte pagina voor een lancering, een aanbod of een campagne. | Une page ciblée pour un lancement, une offre ou une campagne.
@@ -178,8 +179,8 @@ More advanced editing | Uitgebreidere montage | Montage plus élaboré
 Motion text where appropriate | Bewegende tekst waar dat past | Texte animé si nécessaire
 Sound design | Sounddesign | Design sonore
 All video packages assume the client supplies the original footage and required materials unless otherwise agreed. | Bij alle videopakketten levert de klant het originele beeldmateriaal en de nodige bestanden, tenzij anders afgesproken. | Pour toutes les formules vidéo, le client fournit les images d'origine et les éléments nécessaires, sauf accord contraire.
-Custom Digital Projects | Digitale projecten op maat | Projets numériques sur mesure
-Every business has different requirements. Let's discuss your idea and explore the right digital solution. | Elk bedrijf heeft andere noden. We bespreken je idee en zoeken de juiste digitale oplossing. | Chaque entreprise a ses propres besoins. Parlons de votre idée et cherchons la bonne solution numérique.
+Built around your workflow | Op maat van je manier van werken | Adapté à votre façon de travailler
+We connect the tools you already use and automate the steps you now do by hand. Tell us how you work, and we will suggest a solution. | We koppelen de tools die je al gebruikt en automatiseren wat je nu met de hand doet. Vertel ons hoe je werkt, dan stellen we een oplossing voor. | Nous relions les outils que vous utilisez déjà et automatisons ce que vous faites aujourd'hui à la main. Expliquez-nous comment vous travaillez et nous vous proposerons une solution.
 Workflow improvements | Vlottere werkprocessen | Amélioration des processus
 Digital integrations | Digitale koppelingen | Intégrations numériques
 Business process automation | Automatisering van bedrijfsprocessen | Automatisation des processus

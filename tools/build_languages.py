@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["index", "services", "pricing", "about", "contact"]
-KEEP = {"ABLKOV LAB", "Ali Alibekov", "EN", "NL", "FR", "English", "Nederlands", "Français",
+KEEP = {"ABLKOV LAB", "Ali Alibekov", "EN", "NL", "FR", "CRM", "English", "Nederlands", "Français",
         "2026", "&copy;", "alialibekov982@gmail.com", "summary_large_image", "website"}
 # Letters of the home headline that turn into tiles together (index without spaces), and
 # sizes of the large titles: (font-stretch, size in % of the column).

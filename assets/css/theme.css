@@ -70,6 +70,7 @@ h3{ letter-spacing:-.01em; }
 .panel svg{ width:100%; height:46%; flex:none; border-bottom:var(--rule) solid var(--ivory); }
 .panel .fg{ fill:var(--ivory); }
 .panel .ac{ fill:var(--ac); transition:fill .2s; }
+.panel text{ font-weight:900; font-size:27px; font-stretch:100%; }
 .panel .st{ fill:none; stroke:var(--ivory); stroke-width:2; vector-effect:non-scaling-stroke; }
 .panel-body{ flex:1; display:flex; flex-direction:column; padding:clamp(1.25rem, 2vw, 2rem)  1rem var(--pad) var(--pad); }
 .panel h3{ font-size:clamp(2.1rem, 3.5vw, 4.2rem); line-height:.88; font-stretch:62%; transition:font-stretch .3s var(--out); }
@@ -78,8 +79,8 @@ h3{ letter-spacing:-.01em; }
 .panel:focus-visible{ outline-offset:-8px; }
 @media (min-width:1001px) and (hover:hover){
   .panel-text{ opacity:0; transition:opacity .12s; }
-  .panel.is-open{ --ac:var(--graphite); flex-grow:1.7; background:var(--crimson); }
-  .panel.is-open h3{ font-stretch:112%; }
+  .panel.is-open{ --ac:var(--graphite); flex-grow:1.35; background:var(--crimson); }
+  .panel.is-open h3{ font-stretch:90%; }
   .panel.is-open .panel-text{ opacity:1; transition:opacity .2s .12s; }
 }
 
@@ -318,3 +319,4 @@ h3{ letter-spacing:-.01em; }
 :lang(nl) .stairs .step h3{ font-stretch:76%; }
 :lang(nl) .about .big,:lang(nl) h2{ overflow-wrap:break-word; }
 @media (max-width:360px){ :lang(nl) :is(h2,.panel h3){ font-size:2.05rem; } :lang(nl) .work-title{ font-size:1.6rem; } :lang(nl) .costs a{ gap:.8rem; font-size:1.4rem; } :lang(fr) .extras li{ font-size:1.15rem; } }
+@media (max-width:360px){ :lang(nl) .panel h3,:lang(fr) .panel h3{ font-size:1.8rem; } :lang(fr) .head h2{ font-size:2.05rem; } }

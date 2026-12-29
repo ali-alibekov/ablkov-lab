@@ -11,7 +11,7 @@
 
 ## About the project
 
-ABLKOV LAB is my studio for web development, video production and digital solutions. I wanted a site that looks like a constructivist poster and moves like a machine: three colours, 45° cuts, heavy type and short, hard movements.
+ABLKOV LAB is my studio for web development, video editing, automation and integrations. I wanted a site that looks like a constructivist poster and moves like a machine: three colours, 45° cuts, heavy type and short, hard movements.
 
 | | |
 |---|---|

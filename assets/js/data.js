@@ -82,7 +82,7 @@ var WEB_PACKAGES = [
 var WEB_FOOTNOTE = "Complex integrations, e-commerce functionality and additional requirements are quoted separately.";
 
 /* -------------------------------------------------------------------- */
-/* Video Production packages                                             */
+/* Video Editing packages                                                */
 /* -------------------------------------------------------------------- */
 var VIDEO_PACKAGES = [
   {
@@ -144,11 +144,11 @@ var VIDEO_PACKAGES = [
 var VIDEO_FOOTNOTE = "All video packages assume the client supplies the original footage and required materials unless otherwise agreed.";
 
 /* -------------------------------------------------------------------- */
-/* Digital Solutions                                                     */
+/* Automation & Integrations                                             */
 /* -------------------------------------------------------------------- */
 var DIGITAL_SOLUTIONS = {
-  title: "Custom Digital Projects",
-  desc: "Every business has different requirements. Let's discuss your idea and explore the right digital solution.",
+  title: "Built around your workflow",
+  desc: "We connect the tools you already use and automate the steps you now do by hand. Tell us how you work, and we will suggest a solution.",
   examples: [
     "Workflow improvements",
     "Digital integrations",
@@ -254,9 +254,9 @@ var PROJECTS = [
   {
     title: "ABLKOV LAB website",
     type: "Studio project",
-    image: "assets/img/work/home.webp?v=1229c",
+    image: "assets/img/work/home.webp?v=1229d",
     text: "The studio's own site: one variable typeface, three colours and an emblem that sets every angle.",
-    pages: [["assets/img/work/home-full.webp?v=1229c", 1440, 6510, "The whole home page of the ABLKOV LAB website"]]
+    pages: [["assets/img/work/home-full.webp?v=1229d", 1440, 6510, "The whole home page of the ABLKOV LAB website"]]
   },
   {
     title: "Constructed city",
@@ -276,5 +276,5 @@ var PROJECTS = [
 /* -------------------------------------------------------------------- */
 /* Contact form options                                                  */
 /* -------------------------------------------------------------------- */
-var SERVICE_OPTIONS = ["Web Development", "Video Production", "Digital Solutions", "Other"];
+var SERVICE_OPTIONS = ["Web Development", "Video Editing", "Automation & Integrations", "Other"];
 var BUDGET_OPTIONS = ["Under €500", "€500–€1,000", "€1,000–€2,500", "€2,500–€5,000", "€5,000+"];

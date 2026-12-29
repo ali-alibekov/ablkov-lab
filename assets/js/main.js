@@ -69,7 +69,7 @@
     fill("web-lowest", tx(lowest(WEB_PACKAGES)));
     fill("video-lowest", tx(lowest(VIDEO_PACKAGES)));
     fill("web-cards", cards("Web Development", WEB_PACKAGES));
-    fill("video-cards", cards("Video Production", VIDEO_PACKAGES));
+    fill("video-cards", cards("Video Editing", VIDEO_PACKAGES));
     fill("web-from", tx("Starting from") + " " + tx(lowest(WEB_PACKAGES)));
     fill("video-from", tx("Starting from") + " " + tx(lowest(VIDEO_PACKAGES)));
     fill("web-note", tx(WEB_FOOTNOTE));
