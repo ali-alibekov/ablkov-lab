@@ -1,32 +1,6 @@
 /* Written by tools/build_languages.py from tools/texts.txt. Do not edit here. */
 var LANG = {
  "code": "fr",
- "groups": [
-  [
-   13,
-   17
-  ],
-  [
-   33,
-   38
-  ],
-  [
-   0,
-   3
-  ],
-  [
-   23,
-   29
-  ],
-  [
-   4,
-   9
-  ],
-  [
-   18,
-   20
-  ]
- ],
  "text": {
   "6 to 10 pages": "De 6 à 10 pages",
   "A clear custom layout with little motion.": "Un design clair sur mesure, avec peu de mouvement.",

@@ -223,6 +223,13 @@
   /* Changing the language keeps the chosen package or estimate. */
   $$(".langs a").forEach(function (a) { a.addEventListener("click", function () { a.search = location.search; a.hash = location.hash; }); });
 
+  /* The language list closes on a click elsewhere, on Escape and when focus leaves it. */
+  $$("[data-langs]").forEach(function (box) {
+    document.addEventListener("click", function (e) { if (!box.contains(e.target)) box.open = false; });
+    box.addEventListener("focusout", function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.open) { box.open = false; $("summary", box).focus(); } });
+  });
+
   initNav();
   renderContent();
   initForm();

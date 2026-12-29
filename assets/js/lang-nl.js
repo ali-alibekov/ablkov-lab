@@ -1,32 +1,6 @@
 /* Written by tools/build_languages.py from tools/texts.txt. Do not edit here. */
 var LANG = {
  "code": "nl",
- "groups": [
-  [
-   8,
-   15
-  ],
-  [
-   18,
-   25
-  ],
-  [
-   0,
-   2
-  ],
-  [
-   26,
-   31
-  ],
-  [
-   3,
-   7
-  ],
-  [
-   16,
-   17
-  ]
- ],
  "text": {
   "6 to 10 pages": "6 tot 10 pagina’s",
   "A clear custom layout with little motion.": "Een helder eigen ontwerp met weinig beweging.",

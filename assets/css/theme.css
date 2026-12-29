@@ -34,7 +34,30 @@ h3{ letter-spacing:-.01em; }
 .block span:nth-child(2){ --w:62%; --s:18.1em; }
 .block span:nth-child(3){ --w:75%; --s:17.6em; }
 
-/* Services: the open panel widens and its title widens with it. */
+/* Low windows: the headline gives way first, so both buttons stay on the first screen.
+   45.6 is the height of the three lines in em, 24.5rem all that stands around them. */
+@media (min-width:761px) and (max-height:760px){
+  .hero-art{ min-height:0; }
+  .hero-copy{ gap:clamp(1rem, 3.4svh, 2.25rem); padding-block:clamp(1rem, 4.5svh, var(--pad)); }
+  .block{ font-size:clamp(.5cqw, (100svh - 24.5rem) / 45.6, 1cqw); }
+}
+
+/* Phone held sideways: one row of buttons, a smaller headline, less air. */
+@media (max-width:1000px) and (max-height:480px) and (orientation:landscape){
+  .hero .hero-copy{ gap:.85rem; padding-block:1rem; }
+  .hero .block{ font-size:clamp(.36cqw, (100svh - 17rem) / 45.6, 1cqw); }
+  .hero .lede{ font-size:1rem; line-height:1.35; }
+  .hero .btns{ flex-wrap:nowrap; gap:.6rem; }
+  .hero .btn{ width:auto; padding-inline:.8rem; font-size:.82rem; white-space:nowrap; }
+}
+/* Tablet held upright: no empty field above the headline. */
+@media (min-width:761px) and (max-width:1000px) and (orientation:portrait){ .hero{ min-height:640px; } }
+
+/* Services: a dark band with the title keeps the red strip away from the pictures below. */
+.services-head{ padding:clamp(3rem, 4.5vw, 4rem) var(--pad) clamp(2rem, 3vw, 2.75rem); border-bottom:var(--rule) solid var(--ivory); }
+.services-head h2{ font-size:clamp(2.5rem, 5.2vw, 5.6rem); }
+
+/* The open panel widens and its title widens with it. */
 .services{ display:flex; height:clamp(500px, 44vw, 700px); }
 .panel{
   --ac:var(--crimson);
@@ -118,9 +141,6 @@ h3{ letter-spacing:-.01em; }
 .mobile-menu a{ font-weight:900; font-size:2.6rem; line-height:1; font-stretch:75%; word-spacing:.08em; }
 
 @media (prefers-reduced-motion:no-preference){
-  /* The headline opens from compressed to its final width, once. */
-  .block span{ animation:widen .7s var(--out) both; }
-  @keyframes widen{ from{ font-stretch:62%; } }
   .mobile-menu.open li{ animation:menu-in .28s var(--out) both; animation-delay:calc(var(--i, 0) * 35ms); }
   .mobile-menu li:nth-child(2){ --i:1; } .mobile-menu li:nth-child(3){ --i:2; } .mobile-menu li:nth-child(4){ --i:3; }
   .mobile-menu li:nth-child(5){ --i:4; } .mobile-menu li:nth-child(6){ --i:5; }
@@ -254,29 +274,47 @@ h3{ letter-spacing:-.01em; }
 }
 .calc-link{ justify-self:start; }
 
-/* Language switch: in the header, on phone and tablet inside the menu */
-.langs{ display:flex; }
-.langs a{ display:flex; align-items:center; padding:0 .5rem; font-weight:700; font-size:.95rem; color:var(--soft); }
-.langs a:hover{ color:var(--ivory); }
-.langs a[aria-current]{ color:var(--ivory); text-decoration:underline; text-decoration-color:var(--crimson); text-decoration-thickness:4px; text-underline-offset:.35em; }
-.langs a:focus-visible{ outline-offset:-4px; }
+/* Language: one button in the header, the list opens under it */
+.langs{ position:relative; border-inline:var(--rule) solid var(--ivory); }
+.langs summary{ display:flex; align-items:center; gap:.6rem; height:100%; padding:0 1.1rem; font-weight:800; font-size:1.05rem; cursor:pointer; list-style:none; user-select:none; transition:background-color .1s, color .1s; }
+.langs summary::-webkit-details-marker{ display:none; }
+.langs summary svg{ flex:none; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; }
+.langs summary::after{ content:""; width:.75em; height:.6em; background:var(--crimson); clip-path:polygon(0 0, 100% 0, 50% 100%); transition:transform .2s var(--hit); }
+.langs summary:focus-visible{ outline-offset:-6px; }
+.langs[open] summary{ background:var(--ivory); color:var(--graphite); }
+.langs[open] summary:focus-visible{ outline-color:var(--graphite); }
+.langs[open] summary::after{ transform:rotate(180deg); }
+.langs ul{ position:absolute; z-index:5; top:100%; right:calc(var(--rule) * -1); min-width:max(13rem, 100% + var(--rule) * 2); margin:0; padding:0; list-style:none; border:var(--rule) solid var(--ivory); background:var(--graphite); }
+.motion .langs[open] ul{ animation:langs .2s var(--hit); }
+@keyframes langs{ from{ clip-path:inset(0 0 100%); } to{ clip-path:inset(0); } }
+.langs li + li{ border-top:var(--rule) solid var(--ivory); }
+.langs li a{ display:flex; justify-content:space-between; align-items:center; gap:1.5rem; padding:1rem 1.1rem; font-weight:800; font-size:1.15rem; line-height:1.2; color:var(--ivory); }
+.langs li a::after{ content:""; width:12px; height:14px; background:var(--crimson); clip-path:polygon(0 0, 100% 50%, 0 100%); }
+.langs li a[aria-current]::after{ width:12px; height:12px; background:var(--ivory); clip-path:none; }
+.langs li a:active{ background:var(--crimson); }
+.langs li a:active::after{ background:var(--ivory); }
+.langs li a:focus-visible{ outline-offset:-6px; }
+@media (hover:hover){
+  .langs:not([open]) summary:hover{ background:var(--ivory); color:var(--graphite); }
+  .langs li a:hover{ background:var(--crimson); }
+  .langs li a:hover::after{ background:var(--ivory); }
+}
 .nav > .langs{ margin-left:clamp(.3rem, 1vw, 1rem); }
 .nav > .langs + .nav-cta{ margin-left:calc(var(--nav-h) + .5rem); }
-@media (max-width:1000px){ .nav > .langs{ display:none; } }
-.mobile-menu .langs a{ flex:1; justify-content:center; padding:1.2rem 0; border-bottom:0; font-size:1.3rem; }
+@media (max-width:1000px){ .nav > .langs{ margin-left:auto; border-right:0; } }
+@media (max-width:360px){ .langs summary{ padding:0 .7rem; gap:.45rem; } }
 
 /* Capitals with accents need air above them */
 :lang(fr) :is(h1,h2,h3){ line-height:1.02; }
 :lang(fr) .block{ line-height:.98; }
-:lang(fr) .k-line{ clip-path:inset(-.25em -.2em -.04em -.2em); }
 
 /* Longer words in Dutch and French */
-.nav-links a,.langs a{ white-space:nowrap; }
+.nav-links a{ white-space:nowrap; }
 @media (min-width:1001px) and (max-width:1200px){
   .nav-links a{ padding-inline:.55rem; font-size:.9rem; }
-  .langs a{ padding-inline:.3rem; font-size:.9rem; }
+  .langs summary{ padding-inline:.7rem; }
   .nav-cta{ font-size:.85rem; }
 }
 :lang(nl) .stairs .step h3{ font-stretch:76%; }
 :lang(nl) .about .big,:lang(nl) h2{ overflow-wrap:break-word; }
-@media (max-width:360px){ :lang(nl) :is(h2,.panel h3){ font-size:2.05rem; } :lang(fr) .extras li{ font-size:1.15rem; } }
+@media (max-width:360px){ :lang(nl) :is(h2,.panel h3){ font-size:2.05rem; } :lang(nl) .work-title{ font-size:1.6rem; } :lang(nl) .costs a{ gap:.8rem; font-size:1.4rem; } :lang(fr) .extras li{ font-size:1.15rem; } }

@@ -22,7 +22,7 @@ ABLKOV LAB is my studio for web development, video production and digital soluti
 
 ## What to try
 
-- **Watch the headline, then move the pointer across it.** Groups of letters turn into tiles by themselves, and each letter under the pointer is covered by a tile with the same letter. A click sends a wave through all three lines.
+- **Move the pointer across the headline.** Each letter under the pointer is covered by a tile with the same letter. A click sends a wave through all three lines.
 - **Watch the drawing beside it.** It is one SVG whose parts move in turn. Click it to put the emblem together again.
 - **Scroll to "How a page comes together".** A poster city is built step by step as you scroll.
 - **Touch the mosaic at the bottom.** 18 tiles turn a quarter at a time and rearrange the pattern.
@@ -37,7 +37,7 @@ ABLKOV LAB is my studio for web development, video production and digital soluti
 
 - **Content is separate from layout.** Prices, packages and projects live in [`assets/js/data.js`](assets/js/data.js). One edit updates every page.
 - **Three languages, one source.** `nl/` and `fr/` are written by [`tools/build_languages.py`](tools/build_languages.py) from the English pages and [`tools/texts.txt`](tools/texts.txt). It stops when a translation is missing.
-- **Motion respects the visitor.** With `prefers-reduced-motion` the movement is switched off and headings only fade in. A button on the first screen pauses everything that moves by itself; the machine below it moves only with the scroll.
+- **Motion respects the visitor.** With `prefers-reduced-motion` the movement is switched off. A button on the first screen pauses everything that moves by itself; the machine below it makes half a turn once, when it first appears. Text, prices and buttons are never hidden while you scroll.
 - **Works with a keyboard.** Skip link, visible focus and native `dialog` and `details` elements.
 - **Font included.** Archivo is served from the site itself, with no requests to other servers.
 

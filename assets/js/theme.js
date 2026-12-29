@@ -42,6 +42,8 @@
       var r = li.getBoundingClientRect();
       at += Math.max(0, Math.min(1, (line - r.top) / r.height));
     });
+    /* The frame never arrives empty: the first lines are already there. */
+    at = Math.max(0.55, at);
     parts.forEach(function (p) {
       var t = Math.max(0, Math.min(1, (at - p.from) / p.span));
       if (t !== p.last) p.el.style.setProperty("--t", p.last = t);

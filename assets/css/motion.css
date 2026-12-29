@@ -7,21 +7,13 @@
 .ell{ fill:none; stroke:var(--ivory); stroke-width:11; }
 .field{ position:relative; }
 
-/* Headline and headings: letters rise out of a cut ----------------------- */
-.motion .hero .block:not(.is-ready){ animation:failsafe 0s 2.5s both; }
-.motion .is-queued{ opacity:0; }
-@keyframes failsafe{ from{ visibility:hidden; } to{ visibility:visible; } }
-.k-line{ display:block; font-weight:inherit; white-space:nowrap; clip-path:inset(-.04em -.2em -.04em -.2em); }
-.k-line i{ display:inline-block; font-style:normal; white-space:pre; }
-
 /* Hero machine ------------------------------------------------------------ */
 .motion .hero-art .ln{ animation:none; stroke-dasharray:none; }
 .mv{ transform-box:fill-box; transform-origin:50% 50%; }
-.motion .mv{ transition:transform .44s var(--hit); }
+.motion .mv{ transition:transform 1.1s cubic-bezier(.3,0,.2,1); }
 .dial{ transform-box:view-box; transform-origin:252px 660px; }
-.hero-art{ cursor:pointer; }
 
-/* The crank on red, turned by the scroll ------------------------------- */
+/* The crank on red, one half turn on arrival ------------------------------- */
 .works-strip{ background:var(--crimson); border-bottom:var(--rule) solid var(--ivory); overflow:hidden; }
 .works-strip svg{ display:block; width:100%; height:auto; aspect-ratio:1880/200; }
 .works-strip .iv{ fill:var(--ivory); } .works-strip .cr{ fill:var(--crimson); } .works-strip .gr{ fill:var(--graphite); } .works-strip .edge{ fill:var(--crimson); stroke:var(--crimson); stroke-width:14; }
@@ -119,8 +111,7 @@
 .teeth{ position:absolute; left:0; right:0; top:0; z-index:3; display:flex; height:clamp(28px, 5vw, 72px); pointer-events:none; }
 .teeth b{ flex:1; background:var(--was); transform-origin:50% 0; transition:transform .34s var(--hit); }
 .teeth b:nth-child(odd){ height:60%; } .teeth.is-up b{ transform:scaleY(0); }
-.teeth b:nth-child(2){ transition-delay:.05s; } .teeth b:nth-child(3){ transition-delay:.1s; } .teeth b:nth-child(4){ transition-delay:.15s; }
-.teeth b:nth-child(5){ transition-delay:.2s; } .teeth b:nth-child(6){ transition-delay:.25s; } .teeth b:nth-child(7){ transition-delay:.3s; } .teeth b:nth-child(8){ transition-delay:.35s; }
+.teeth b:nth-child(3n+2){ transition-delay:.04s; } .teeth b:nth-child(3n){ transition-delay:.08s; }
 
 @media (max-width:760px){ .teeth b:nth-child(n+5){ display:none; } }
 @media (max-width:560px){ .work-row{ grid-template-columns:3.2rem minmax(0,1fr); column-gap:1rem; } }
@@ -131,8 +122,6 @@
 /* The cut corner shows red, and a wider title must still fit on its line. */
 .work-preview{ background:var(--crimson); clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%); }
 @media (hover:hover) and (min-width:1001px){ .work-row:is(:hover,:focus-visible) .work-title{ font-stretch:77%; } }
-/* The letters replace the older width animation of the headline. */
-.motion .block span{ animation:none; }
 
 /* The scroll scene: a poster city on the dark ground ------------------------------ */
 .build .b-line path{ stroke:var(--ivory); } .build .b-edge{ stroke:var(--ivory); }
@@ -224,3 +213,8 @@ path.g,circle.g{ fill:var(--graphite); } path.c,circle.c{ fill:var(--crimson); }
   :lang(nl) .work-row::after{ content:"Bekijk project"; } :lang(nl) a.work-row::after{ content:"Start een project"; }
   :lang(fr) .work-row::after{ content:"Voir le projet"; } :lang(fr) a.work-row::after{ content:"Démarrer un projet"; }
 }
+/* French capitals carry accents: the tile is taller, and its plate waits further away */
+:lang(fr) .flap{ clip-path:inset(-.16em -.01em .02em); }
+:lang(fr) .flap::before{ top:-.16em; padding-top:.16em; transform:translateY(125%); }
+:lang(fr) .flap:nth-child(even)::before{ transform:translateY(-125%); }
+:lang(fr) .flap.is-hit::before{ transform:none; }

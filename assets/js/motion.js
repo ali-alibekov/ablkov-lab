@@ -7,7 +7,7 @@
   var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   /* iPhones show pressed states only when a touch listener exists. */
   document.addEventListener("touchstart", function () {}, { passive: true });
-  var HIT = "cubic-bezier(.8,0,.1,1)", SLAM = "cubic-bezier(.7,0,.05,1)";
+  var HIT = "cubic-bezier(.8,0,.1,1)", SOFT = "cubic-bezier(.3,0,.2,1)";
 
   /* Selected work ------------------------------------------------------- */
   var rows = all(".work-row"), pictures = all(".work-preview img");
@@ -113,16 +113,17 @@
     box.addEventListener("click", function (e) { var t = e.target.closest(".tile"); wave(t ? +t.dataset.i : 5); });
     var cta = one(".btn", box.parentNode);
     if (cta) cta.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") wave(5); });
-    /* Two waves on arrival, then the poster rests until it is touched. */
+    /* One wave on arrival, then the poster rests until it is touched. */
     new IntersectionObserver(function (e, io) {
       if (!e[0].isIntersecting) return;
-      io.disconnect(); wave(15); setTimeout(function () { wave(4); }, 1300);
+      io.disconnect(); wave(15);
     }, { threshold: 0.35 }).observe(box);
   });
-  /* The crank: a wheel drives a piston, turned by the scroll. It stops when the page does. */
+  var paused = false;
+  /* The crank: a wheel drives a piston. It makes one half turn when it first appears, then rests. */
   (function (svg) {
     if (!svg) return;
-    var phone = matchMedia("(max-width:760px)"), part = {}, now, running = false, last = 0;
+    var phone = matchMedia("(max-width:760px)"), part = {}, REST = 5.4, TIME = 1500;
     all("[data-m]", svg).forEach(function (p) { part[p.dataset.m] = p; });
     function draw(a) {
       var deg = a * 180 / Math.PI, x = 200 + 50 * Math.cos(a), y = 122 + 50 * Math.sin(a), end = x + Math.sqrt(176400 - (y - 100) * (y - 100));
@@ -135,73 +136,31 @@
       [[part.bar1, 46, 0.5], [part.bar2, -34, 0.8], [part.bar3, 26, 1.1]].forEach(function (b) { var s = b[1] * Math.sin(a * b[2]); b[0].setAttribute("transform", "translate(" + -s + " " + s + ")"); });
       part.disc.setAttribute("transform", "rotate(" + deg * 0.7 + ")");
     }
-    function goal() {
-      var r = svg.getBoundingClientRect();
-      return still ? 5.4 : (1 - Math.min(1, Math.max(0, (r.top + r.height) / (innerHeight + r.height)))) * Math.PI * 5;
-    }
-    function frame(time) {
-      var to = goal();
-      now += (to - now) * (1 - Math.exp(-Math.min(50, last ? time - last : 16) / 95));
-      last = time;
-      running = Math.abs(to - now) > 0.002;
-      if (!running) { now = to; last = 0; }
-      draw(now);
-      if (running) requestAnimationFrame(frame);
-    }
-    function go() { if (!running) { running = true; requestAnimationFrame(frame); } }
-    function fit() { svg.setAttribute("viewBox", phone.matches ? "70 0 1092 200" : "0 0 1880 200"); draw(now = goal()); }
+    function fit() { svg.setAttribute("viewBox", phone.matches ? "70 0 1092 200" : "0 0 1880 200"); }
     fit(); phone.addEventListener("change", fit);
     if (still) return;
-    addEventListener("scroll", go, { passive: true }); addEventListener("resize", go);
+    draw(REST - Math.PI);
+    new IntersectionObserver(function (e, io) {
+      if (!e[e.length - 1].isIntersecting) return;
+      io.disconnect();
+      if (paused) return draw(REST);
+      var start = performance.now();
+      requestAnimationFrame(function frame(time) {
+        var k = Math.min(1, Math.max(0, (time - start) / TIME)), left = 1 - k;
+        draw(REST - Math.PI * left * left * left);
+        if (k < 1) requestAnimationFrame(frame);
+      });
+    }, { threshold: 0.5 }).observe(svg);
   })(one("[data-crank]"));
   if (still) return;
 
   /* One button stops everything that moves by itself. */
-  var paused = false, pause = one("[data-pause]");
+  var pause = one("[data-pause]");
   if (pause) pause.addEventListener("click", function () {
     paused = !paused;
     pause.setAttribute("aria-pressed", String(paused));
-    if (!paused) beat();
+    beat(); /* also cancels the move that was already waiting */
   });
-
-  /* Kinetic headings ------------------------------------------------------ */
-  function kinetic(el, delay, done) {
-    var html = el.innerHTML, blocks = el.classList.contains("block") ? all("span", el) : [el], lines = [];
-    blocks.forEach(function (block) {
-      var words = block.textContent.trim().split(/\s+/), current;
-      block.textContent = "";
-      words.map(function (w, i) {
-        var s = document.createElement("i"); /* not a span: .block sizes its spans */
-        s.style.fontStyle = "normal"; s.textContent = w;
-        if (i) block.append(" ");
-        block.append(s);
-        return s;
-      }).map(function (s) { return { text: s.textContent, top: s.offsetTop }; }).forEach(function (w) {
-        if (!current || Math.abs(current.top - w.top) > 4) lines.push(current = { top: w.top, text: w.text, block: block });
-        else current.text += " " + w.text;
-      });
-      block.textContent = "";
-    });
-    var end = 0;
-    lines.forEach(function (line, n) {
-      var row = document.createElement("b");
-      row.className = "k-line";
-      line.text.split("").forEach(function (ch, i) {
-        var l = document.createElement("i");
-        l.textContent = ch;
-        row.append(l);
-        var at = (delay || 0) + n * 90 + i * 22;
-        /* Odd lines drop from above, even lines rise from below. */
-        l.animate([{ transform: "translateY(" + (n % 2 ? -115 : 115) + "%)" }, { transform: "none" }], { duration: 460, delay: at, easing: SLAM, fill: "backwards" });
-        end = Math.max(end, at + 460);
-      });
-      line.block.append(row);
-    });
-    el.classList.add("is-ready");
-    el.classList.remove("is-queued");
-    /* Back to plain text, so later wrapping, copying and reading are untouched. */
-    setTimeout(function () { el.innerHTML = html; if (done) done(el); }, end + 40);
-  }
 
   /* Headline under the pointer: every letter is a poster tile. A plate with the same
      letter slams over it, from above and below in turn, and drops back after a moment. */
@@ -233,7 +192,7 @@
       l.classList.add("is-hit");
       if (hold) l._drop = setTimeout(function () { l.classList.remove("is-hit"); }, hold);
     }
-    function release() { if (last > -1) hit(last, 260); last = -1; }
+    function release() { last = -1; }
     el.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse") return;
       var l = e.target.closest(".flap"), i = letters.indexOf(l);
@@ -243,59 +202,25 @@
       if (last > -1 && letters[last].parentNode === l.parentNode) {
         for (var n = last, step = i > last ? 1 : -1; n !== i; n += step) hit(n, 260);
       } else release();
-      hit(last = i);
+      hit(last = i, 400);
     });
     el.addEventListener("pointerleave", release);
     /* A click or a tap sends one wave through the whole headline. */
     el.addEventListener("click", function () { letters.forEach(function (_, i) { setTimeout(function () { hit(i, 320); }, i * 28); }); });
-    /* On the home page the headline also plays by itself: groups of neighbouring
-       letters turn into tiles, hold and go back, then one wave crosses all of it.
-       It waits while the pointer is on it, off screen, in a hidden tab or on Pause. */
-    if (!pause) return;
-    var GROUPS = window.LANG ? LANG.groups : [[10, 14], [22, 25], [2, 6], [18, 21], [7, 9], [24, 28]], turn = 0, visible = true;
-    new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }).observe(el);
-    function play() {
-      if (paused || !visible || document.hidden || last > -1) return setTimeout(play, 600);
-      var g = GROUPS[turn++ % (GROUPS.length + 1)], from = g ? g[0] : 0, to = g ? Math.min(g[1], letters.length - 1) : letters.length - 1;
-      for (var i = from; i <= to; i++) (function (i) {
-        setTimeout(function () { if (last !== i && !paused) hit(i, g ? 1300 : 420); }, (i - from) * (g ? 80 : 40));
-      })(i);
-      setTimeout(play, g ? 5000 : 5600);
-    }
-    setTimeout(play, 900);
   }
 
-  /* Directional reveals ------------------------------------------------------ */
-  var FROM = {
-    left: ["inset(0 100% 0 0)", "translateX(-48px)"], right: ["inset(0 0 0 100%)", "translateX(48px)"],
-    up: ["inset(100% 0 0 0)", "translateY(64px)"], down: ["inset(0 0 100% 0)", "translateY(-48px)"]
-  };
-  var queue = new Map();
-  function show(el, order) {
-    var from = queue.get(el);
-    if (!from) return;
-    queue.delete(el); eye.unobserve(el);
-    if (from === "type") return kinetic(el);
-    el.classList.remove("is-queued");
-    el.animate([{ clipPath: FROM[from][0], transform: FROM[from][1] }, { clipPath: "inset(0)", transform: "none" }], { duration: 480, delay: order * 80, easing: HIT, fill: "backwards" });
-  }
+  /* Arrivals: a short, soft step up. Nothing is ever hidden while it waits, and headings,
+     prices and buttons do not take part, so the page can be read at any scroll speed. */
   var eye = new IntersectionObserver(function (entries) {
-    entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) { show(e.target, Math.min(i, 5)); });
-  }, { rootMargin: "0px 0px -10% 0px" });
-  function wait(selector, from) {
-    all(selector).forEach(function (el) {
-      if (queue.has(el) || el.getBoundingClientRect().top < innerHeight * 0.9) return;
-      el.classList.add("is-queued"); queue.set(el, from); eye.observe(el);
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      eye.unobserve(e.target);
+      e.target.animate([{ opacity: 0.55, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
     });
-  }
-  wait("main h2:not([data-reveal]):not(.sr-only)", "type");
-  wait(".stairs .step, .cards .card, .site-footer > div", "up");
-  wait(".costs li, .sheet-row, .works li", "left");
-  wait(".faq details, .extras li, .head > p, .costs-head > p", "right");
-  wait(".panel", "down");
-  wait(".work-preview", "right");
-  /* Keyboard users may arrive before the scroll does. */
-  document.addEventListener("focusin", function (e) { queue.forEach(function (_, el) { if (el.contains(e.target)) show(el, 0); }); });
+  });
+  all(".faq details, .works li, .extras li").forEach(function (el) {
+    if (el.getBoundingClientRect().top > innerHeight) eye.observe(el);
+  });
 
   /* Section change */
   all("main > section").forEach(function (section, i, list) {
@@ -309,42 +234,41 @@
     teeth.className = "teeth"; teeth.setAttribute("aria-hidden", "true"); teeth.style.setProperty("--was", was);
     teeth.innerHTML = new Array(9).join("<b></b>");
     section.prepend(teeth);
-    new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { teeth.classList.add("is-up"); io.disconnect(); } }, { rootMargin: "0px 0px -28% 0px" }).observe(section);
+    new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { teeth.classList.add("is-up"); io.disconnect(); } }, { rootMargin: "0px 0px -8% 0px" }).observe(section);
   });
 
   /* Drawings at the top of inner pages slide in along their own angle */
   all(".page-head svg .cr, .page-head svg .iv").forEach(function (p, i) {
-    p.animate([{ transform: "translate(-420px,420px)" }, { transform: "none" }], { duration: 620, delay: 120 + i * 90, easing: SLAM, fill: "backwards" });
+    p.animate([{ transform: "translate(-120px,120px)" }, { transform: "none" }], { duration: 600, delay: i * 50, easing: SOFT, fill: "backwards" });
   });
 
   /* Hero ------------------------------------------------------------------------ */
   var title = one(".hero .block"), art = one(".hero-art"), machine = one("[data-machine]");
-  if (title) (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 700); })]) : Promise.resolve()).then(function () { kinetic(title, 60, flaps); });
+  /* The headline is there from the first paint; only its answer to the pointer waits for the font. */
+  if (title) (document.fonts && document.fonts.ready || Promise.resolve()).then(function () { flaps(title); });
 
   var beat = function () {};
   if (machine) {
     var part = function (n) { return all("[data-part='" + n + "']", machine); };
-    var pieces = all("[data-mark] path", machine), triangles = all("[data-tri]", machine), near = false, onScreen = true, timer = 0, turn = 0, count = 0, busy = 0;
+    var pieces = all("[data-mark] path", machine), onScreen = true, timer = 0, turn = 0, count = 0;
     var assemble = function (delay) {
-      pieces.forEach(function (p, i) {
+      pieces.forEach(function (p) {
         var o = p.dataset.off.split(",");
-        p.animate([{ transform: "translate(" + o[0] * 110 + "px," + o[1] * 110 + "px)" }, { transform: "none" }], { duration: 520, delay: delay + i * 70, easing: SLAM, fill: "backwards" });
+        p.animate([{ transform: "translate(" + o[0] * 14 + "px," + o[1] * 14 + "px)" }, { transform: "none" }], { duration: 800, delay: delay, easing: SOFT, fill: "backwards" });
       });
     };
     var spread = function (on) {
       pieces.forEach(function (p) { var o = p.dataset.off.split(","); p.style.transform = on ? "translate(" + o[0] * 4 + "px," + o[1] * 4 + "px)" : ""; });
     };
     var flip = function (el, on, value) { el.style.transform = on ? value : ""; };
-    var ell = part("ell")[0], dial = part("dial")[0], disc = part("disc")[0], bars = part("bars")[0], slats = part("slat"), check = all("[data-part='check'] path", machine);
+    var ell = part("ell")[0], dial = part("dial")[0], disc = part("disc")[0], bars = part("bars")[0];
+    /* One part at a time, with a long rest in between. */
     var moves = [
       function () { turn += 45; dial.style.transform = "rotate(" + turn + "deg)"; },
       function (on) { flip(disc, on, "translateY(222px)"); },
       /* The nested lines repeat every 22 units, so one step looks like endless travel. */
-      function () { ell.animate([{ transform: "none" }, { transform: "translate(22px,22px)" }], { duration: 440, easing: HIT }); },
-      function () { var names = check.map(function (c) { return c.getAttribute("class"); }); names.unshift(names.pop()); check.forEach(function (c, i) { c.setAttribute("class", names[i]); }); },
-      function (on) { slats.forEach(function (s, i) { flip(s, on, "translateX(" + [80, -70, 105, -60][i] + "px)"); }); },
-      function () { var t = triangles[(count / moves.length | 0) % 3]; t.animate([{ rotate: "0deg" }, { rotate: "360deg" }], { duration: 620, easing: HIT }); },
-      function (on) { flip(bars, on, "translateX(150px)"); }
+      function () { ell.animate([{ transform: "none" }, { transform: "translate(22px,22px)" }], { duration: 1100, easing: SOFT }); },
+      function (on) { flip(bars, on, "translateX(60px)"); }
     ];
     beat = function () {
       clearTimeout(timer);
@@ -353,15 +277,13 @@
         moves[count % moves.length]((count / moves.length | 0) % 2 === 0);
         count++;
         beat();
-      }, near ? 230 : 780);
+      }, 3200);
     };
-    assemble(260);
-    all(".grid .ln", machine).forEach(function (l, i) { l.animate([{ clipPath: "inset(-3px 100% 100% -3px)" }, { clipPath: "inset(-3px)" }], { duration: 420, delay: i * 60, easing: HIT, fill: "backwards" }); });
-    setTimeout(beat, 1400);
+    assemble(0);
+    beat();
     new IntersectionObserver(function (e) { onScreen = e[e.length - 1].isIntersecting; beat(); }).observe(art);
     document.addEventListener("visibilitychange", function () { beat(); });
-    art.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { near = true; spread(true); beat(); } });
-    art.addEventListener("pointerleave", function () { near = false; spread(false); });
-    art.addEventListener("click", function () { if (performance.now() - busy > 900) { busy = performance.now(); assemble(0); } });
+    art.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") spread(true); });
+    art.addEventListener("pointerleave", function () { spread(false); });
   }
 })();

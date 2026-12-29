@@ -15,8 +15,6 @@ KEEP = {"ABLKOV LAB", "Ali Alibekov", "EN", "NL", "FR", "English", "Nederlands",
         "2026", "&copy;", "alialibekov982@gmail.com", "summary_large_image", "website"}
 # Letters of the home headline that turn into tiles together (index without spaces), and
 # sizes of the large titles: (font-stretch, size in % of the column).
-GROUPS = {"nl": [[8, 15], [18, 25], [0, 2], [26, 31], [3, 7], [16, 17]],
-          "fr": [[13, 17], [33, 38], [0, 3], [23, 29], [4, 9], [18, 20]]}
 HERO = {"nl": [("125%", "12.9em"), ("62%", "20.2em"), ("62%", "13.25em")],
         "fr": [("112%", "11.1em"), ("62%", "15.2em"), ("62%", "11.8em")]}
 TITLES = {"nl": {"services": ("125%", 15), "pricing": ("125%", 18), "about": ("75%", 13), "contact": ("110%", 16.5)},
@@ -80,6 +78,7 @@ def build_page(name, lang, texts, missing):
     html = html.replace(f'href="{lang}/{name}.html" lang="{lang}" hreflang="{lang}"', f'href="{name}.html" lang="{lang}" hreflang="{lang}" aria-current="true"')
     html = html.replace(f'href="{other}/{name}.html"', f'href="../{other}/{name}.html"')
     html = re.sub(r'(<script src="\.\./assets/js/)data(\.js[^"]*"></script>)', rf"\1data\2\n\1lang-{lang}\2", html)
+    html = html.replace("<b>EN</b></summary>", f"<b>{lang.upper()}</b></summary>")
     if name == "index":
         spans = iter(HERO[lang])
         head, rest = html.split('<h1 class="block">', 1)
@@ -88,7 +87,7 @@ def build_page(name, lang, texts, missing):
         html = head + '<h1 class="block">' + h1 + "</h1>" + rest
     else:
         width, size = TITLES[lang][name]
-        html = re.sub(r"(<h1 data-reveal style=\")[^\"]*", rf"\g<1>--w:{width};--s:{size}", html)
+        html = re.sub(r"(<h1 style=\")[^\"]*", rf"\g<1>--w:{width};--s:{size}", html)
     return html
 
 
@@ -124,7 +123,7 @@ def main():
         (ROOT / lang / f"{p}.html").write_text(html, "utf8", newline="\n")
     for lang in ("nl", "fr"):
         words = {k: both[k][lang] for k in sorted(set(script) | (used & set(both)))}
-        body = json.dumps({"code": lang, "groups": GROUPS[lang], "text": words}, ensure_ascii=False, indent=1)
+        body = json.dumps({"code": lang, "text": words}, ensure_ascii=False, indent=1)
         (ROOT / f"assets/js/lang-{lang}.js").write_text(
             "/* Written by tools/build_languages.py from tools/texts.txt. Do not edit here. */\nvar LANG = " + body + ";\n",
             "utf8", newline="\n")
