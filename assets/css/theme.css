@@ -319,7 +319,7 @@ h3{ letter-spacing:-.01em; }
 :lang(nl) .stairs .step h3{ font-stretch:76%; }
 :lang(nl) .about .big,:lang(nl) h2{ overflow-wrap:break-word; }
 @media (max-width:360px){ :lang(nl) :is(h2,.panel h3){ font-size:2.05rem; } :lang(nl) .work-title{ font-size:1.6rem; } :lang(nl) .costs a{ gap:.8rem; font-size:1.4rem; } :lang(fr) .extras li{ font-size:1.15rem; } }
-@media (max-width:360px){ :lang(nl) .panel h3,:lang(fr) .panel h3{ font-size:1.8rem; } :lang(fr) .head h2{ font-size:2.05rem; } }
+@media (max-width:360px){ :lang(fr) .head h2{ font-size:2.05rem; } }
 
 /* Form: the two lists take a full row until half a row can hold the longest service name. */
 @media (max-width:1180px){ .form-grid .fld:has(select){ grid-column:1/-1; } }
@@ -329,8 +329,15 @@ h3{ letter-spacing:-.01em; }
 .site-footer .logo-lg{ width:min(100%, 380px); }
 .foot-contact{ display:grid; gap:.5rem; justify-items:start; }
 
-/* Large phones: the service pictures grow with the screen, so nothing is cut off below. */
-@media (max-width:760px){ .panel svg{ height:max(170px, 45.4vw); } }
+/* Phones: each service is a framed card of its own, and its picture keeps its full shape. */
+@media (max-width:760px){
+  .services-head{ padding-bottom:1.5rem; border-bottom:0; }
+  .services{ display:grid; gap:20px; padding:0 var(--pad) 1.5rem; }
+  .services .panel{ border:var(--rule) solid var(--ivory); }
+  .panel svg{ height:auto; aspect-ratio:2; }
+  .panel-body{ padding:1.25rem 1rem; }
+  .services .panel h3{ font-size:min(2.1rem, 8.2vw); }
+}
 /* Small phones: the word and its triangle stay on one line. */
 .nav-toggle{ white-space:nowrap; }
 @media (max-width:389px){ .nav .nav-toggle{ padding:0 .55rem; font-size:.8rem; } .nav-toggle::after{ margin-left:.4em; } .langs summary{ padding:0 .55rem; gap:.35rem; } .langs summary svg{ width:20px; height:20px; } }

@@ -131,12 +131,14 @@
 .b-pop{ transform-box:fill-box; transform-origin:50% 50%; transform:scale(var(--t, 1)); }
 .b-orbit{ transform-origin:590px 170px; transform:rotate(calc(var(--t, 1) * 180deg)); opacity:calc(var(--t, 1) * 50); }
 .b-dial{ transform-origin:205px 600px; transform:rotate(calc((var(--t, 1) - 1) * 135deg)); opacity:calc(var(--t, 1) * 50); }
+/* The row is as tall as the screen, never as the drawing: on wide, low windows it slid under the next section. */
+.build.is-live .build-stage{ grid-template-rows:minmax(0,1fr); }
 .build.is-live .build-stage svg{ height:min(100%, calc(100svh - var(--nav-h) - 5rem)); }
 /* Step one is a wireframe: the headline is only outlined and keeps its place when the colour comes. */
 .b-ghost{ fill:none; stroke:var(--ivory); stroke-width:2; font-weight:900; font-size:56px; font-stretch:88%; letter-spacing:-.01em; }
 .b-bar{ fill:none; stroke:var(--ivory); stroke-width:2; } .phone .b-gap{ stroke:var(--graphite); stroke-width:18; }
 /* Shorter steps; the lit step is the one in the middle of the screen. */
-.build.is-live .build-copy{ padding-bottom:20vh; } .build.is-live li{ min-height:50vh; }
+.build.is-live .build-copy{ padding-bottom:30vh; } .build.is-live li{ min-height:50vh; }
 .build.is-live li:first-child{ justify-content:flex-start; min-height:56vh; padding-top:clamp(2rem, 7vh, 4rem); }
 /* What the picture shows is drawn lighter than the blocks of the page. */
 .build .b-line .b-pic{ stroke-opacity:.5; }
